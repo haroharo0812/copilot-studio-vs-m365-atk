@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot Studio × Microsoft 365 Agents Toolkit 比較・徹底解説</title>
+<style>
+  :root{
+    --ink:#1a2332; --sub:#4a5568; --line:#dde3ec; --bg:#f5f7fa; --card:#ffffff;
+    --cs:#7b2d8e; --cs-bg:#faf3fc; --cs-line:#e2c8ea;
+    --atk:#0f5da8; --atk-bg:#f0f6fc; --atk-line:#c3d9ee;
+    --accent:#0f5da8; --warn-bg:#fff8e6; --warn-line:#e6c96a; --warn-ink:#7a5b00;
+    --note-bg:#eef4fb; --note-line:#a8c6e6;
+    --unv-bg:#fdf0f0; --unv-line:#e0a8a8; --unv-ink:#8a2f2f;
+    --ok:#1a7a4a; --code-bg:#22283a; --code-ink:#e4e9f5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:70px;}
+  body{font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:15.5px;}
+  header.hero{background:linear-gradient(135deg,#132a4a 0%,#0f5da8 55%,#7b2d8e 100%);color:#fff;padding:56px 24px 46px;}
+  .hero-inner{max-width:1080px;margin:0 auto;}
+  .hero h1{font-size:30px;line-height:1.45;font-weight:700;margin-bottom:14px;}
+  .hero .lede{font-size:15.5px;opacity:.92;max-width:860px;}
+  .hero .meta{margin-top:18px;font-size:13px;opacity:.75;}
+  .badges{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:4px 14px;font-size:12.5px;}
+  nav.toc-bar{position:sticky;top:0;background:#132a4a;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+  .toc-bar-inner{max-width:1080px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 12px;}
+  .toc-bar a{color:#cfe0f5;text-decoration:none;font-size:12.5px;padding:10px 11px;white-space:nowrap;border-bottom:3px solid transparent;}
+  .toc-bar a:hover{color:#fff;border-bottom-color:#6aa9e8;}
+  main{max-width:1080px;margin:0 auto;padding:36px 20px 80px;}
+  section.chapter{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 38px;margin-bottom:30px;box-shadow:0 1px 4px rgba(20,40,80,.05);}
+  h2{font-size:23px;border-left:6px solid var(--accent);padding-left:14px;margin-bottom:6px;line-height:1.4;}
+  h2 .chip{display:inline-block;font-size:11.5px;color:#fff;background:var(--accent);border-radius:5px;padding:1px 9px;vertical-align:middle;margin-left:10px;font-weight:600;}
+  .h2sub{color:var(--sub);font-size:13.5px;margin-bottom:22px;padding-left:20px;}
+  h3{font-size:18px;margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);}
+  h3 .num{color:var(--accent);margin-right:8px;font-weight:800;}
+  h4{font-size:15.5px;margin:22px 0 8px;color:#132a4a;}
+  h4::before{content:"▎";color:var(--accent);margin-right:4px;}
+  p{margin-bottom:12px;}
+  ul,ol{margin:0 0 14px 24px;}
+  li{margin-bottom:6px;}
+  strong{color:#0d1b30;}
+  a{color:var(--atk);}
+  table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px;background:#fff;}
+  th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;text-align:left;}
+  th{background:#eef2f8;font-size:13px;color:#243a5a;white-space:nowrap;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .tbl-wrap{overflow-x:auto;}
+  .cs-th{background:var(--cs-bg)!important;color:var(--cs)!important;}
+  .atk-th{background:var(--atk-bg)!important;color:var(--atk)!important;}
+  .callout{border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14px;border:1px solid;}
+  .callout .ttl{font-weight:700;display:block;margin-bottom:4px;font-size:13.5px;}
+  .note{background:var(--note-bg);border-color:var(--note-line);}
+  .note .ttl{color:#1e4d80;}
+  .warn{background:var(--warn-bg);border-color:var(--warn-line);}
+  .warn .ttl{color:var(--warn-ink);}
+  .unverified{background:var(--unv-bg);border-color:var(--unv-line);}
+  .unverified .ttl{color:var(--unv-ink);}
+  .spec{background:#f2f7f2;border-color:#b8d8b8;}
+  .spec .ttl{color:#1a6b3a;}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.7;margin:14px 0 20px;font-family:"Consolas","Cascadia Code",Menlo,monospace;}
+  pre .cm{color:#7e8bab;} pre .k{color:#7fb8ff;} pre .s{color:#a8d8a0;} pre .fn{color:#f0c674;}
+  code.inline{background:#e8edf5;color:#1e3a5f;border-radius:4px;padding:1px 6px;font-size:.88em;font-family:Consolas,Menlo,monospace;}
+  .filelabel{display:inline-block;background:#31405e;color:#cfe0f5;font-size:11.5px;border-radius:6px 6px 0 0;padding:3px 14px;margin-bottom:-14px;position:relative;top:0;font-family:Consolas,monospace;}
+  .steps{counter-reset:step;margin:18px 0;}
+  .step{position:relative;padding:14px 18px 14px 58px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fbfcfe;}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .step .st{font-weight:700;display:block;margin-bottom:4px;color:#132a4a;}
+  .cs-steps .step::before{background:var(--cs);}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+  @media(max-width:820px){.twocol{grid-template-columns:1fr;}}
+  .panel{border-radius:10px;padding:16px 18px;border:1px solid;}
+  .panel h5{font-size:14.5px;margin-bottom:8px;}
+  .panel.cs{background:var(--cs-bg);border-color:var(--cs-line);} .panel.cs h5{color:var(--cs);}
+  .panel.atk{background:var(--atk-bg);border-color:var(--atk-line);} .panel.atk h5{color:var(--atk);}
+  .panel ul{margin-bottom:0;font-size:13.5px;}
+  .tag{display:inline-block;font-size:11px;border-radius:4px;padding:1px 8px;font-weight:700;vertical-align:middle;}
+  .tag.cs{background:var(--cs);color:#fff;} .tag.atk{background:var(--atk);color:#fff;}
+  .tag.pro{background:#0f5da8;color:#fff;} .tag.low{background:#7b2d8e;color:#fff;} .tag.no{background:#1a7a4a;color:#fff;}
+  .diagram{background:#fbfcfe;border:1px dashed #b5c4d8;border-radius:10px;padding:20px;margin:16px 0;font-size:13.5px;}
+  .flowbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:8px 0;}
+  .fnode{background:#fff;border:2px solid var(--atk);border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#132a4a;text-align:center;min-width:110px;}
+  .fnode.alt{border-color:var(--cs);} .fnode.gray{border-color:#9aa8bc;background:#f2f5f9;}
+  .farrow{color:#5a6b85;font-weight:700;font-size:16px;}
+  .toc-box{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:20px 26px;column-count:2;column-gap:36px;font-size:13.5px;}
+  .toc-box a{text-decoration:none;color:#1e3a5f;display:block;padding:3px 0;}
+  .toc-box a:hover{color:var(--atk);text-decoration:underline;}
+  .toc-box .lv1{font-weight:700;margin-top:6px;}
+  .toc-box .lv2{padding-left:16px;font-size:12.8px;color:var(--sub);}
+  @media(max-width:820px){.toc-box{column-count:1;}}
+  footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px;border-top:1px solid var(--line);}
+  .kv{display:grid;grid-template-columns:190px 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0;font-size:13.5px;}
+  .kv>div{padding:8px 14px;border-bottom:1px solid var(--line);}
+  .kv>div:nth-child(odd){background:#eef2f8;font-weight:700;color:#243a5a;}
+  .kv>div:nth-last-child(-n+2){border-bottom:none;}
+  @media print{nav.toc-bar{display:none;}section.chapter{box-shadow:none;break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Microsoft 365 エコシステムにおける AIエージェント開発の二大手法<br>Copilot Studio × Microsoft 365 Agents Toolkit (M365 ATK) 徹底比較・解説</h1>
+    <p class="lede">Microsoft 365 上でカスタム AI エージェントを開発する代表的な 2 つの手法 —— ローコードの「Copilot Studio」とプロコードの「Microsoft 365 Agents Toolkit (M365 ATK)」—— について、両者の位置づけ・仕様・アーキテクチャの違いを解説し、架空の企業を題材にした具体的な作成手順を通じて仕様の理解を深める資料です。本書は特に <strong>M365 Agents Toolkit の解説に重点</strong>を置いています。</p>
+    <div class="badges">
+      <span class="badge">宣言型エージェント / カスタムエンジンエージェント</span>
+      <span class="badge">Microsoft 365 Agents SDK</span>
+      <span class="badge">Agents Playground</span>
+      <span class="badge">環境準備手順つき</span>
+      <span class="badge">架空例による作成チュートリアル</span>
+    </div>
+    <p class="meta">作成日: 2026年7月26日 ／ 参照情報: Microsoft Learn 公開ドキュメント（2026年1月〜7月更新版）に基づく ／ 本書の記載は執筆時点の公開情報の整理であり、最新仕様は必ず公式ドキュメントで確認してください</p>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-bar-inner">
+    <a href="#ch1">1. 全体像</a>
+    <a href="#ch2">2. エージェント二類型</a>
+    <a href="#ch3">3. Copilot Studio 仕様</a>
+    <a href="#ch4">4. CS 作成手順(架空例)</a>
+    <a href="#ch5">5. M365 ATK 徹底解説</a>
+    <a href="#ch6">6. ATK 環境準備</a>
+    <a href="#ch7">7. ATK 宣言型エージェント作成</a>
+    <a href="#ch8">8. ATK カスタムエンジン作成</a>
+    <a href="#ch9">9. 徹底比較表</a>
+    <a href="#ch10">10. 使い分け</a>
+    <a href="#ch11">11. ライセンス</a>
+    <a href="#ch12">12. 未確認事項</a>
+    <a href="#ch13">13. 参考リンク</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================ 目次 -->
+<section class="chapter">
+  <h2 id="toc">目次</h2>
+  <div class="toc-box">
+    <a class="lv1" href="#ch1">第1章 全体像 —— M365 のエージェント開発手段マップ</a>
+    <a class="lv2" href="#ch1-1">1.1 4つの作成手段と本書の対象</a>
+    <a class="lv2" href="#ch1-2">1.2 二大手法の関係を一枚で理解する</a>
+    <a class="lv1" href="#ch2">第2章 前提概念 —— エージェントの二類型</a>
+    <a class="lv2" href="#ch2-1">2.1 宣言型エージェント (Declarative Agent)</a>
+    <a class="lv2" href="#ch2-2">2.2 カスタムエンジンエージェント (Custom Engine Agent)</a>
+    <a class="lv2" href="#ch2-3">2.3 二類型 × 二ツールのマトリクス</a>
+    <a class="lv1" href="#ch3">第3章 Copilot Studio の仕様解説</a>
+    <a class="lv2" href="#ch3-1">3.1 製品の位置づけとアーキテクチャ</a>
+    <a class="lv2" href="#ch3-2">3.2 構成要素（ナレッジ・トピック・アクション・チャネル）</a>
+    <a class="lv2" href="#ch3-3">3.3 ALM・ガバナンス・制約事項</a>
+    <a class="lv1" href="#ch4">第4章 Copilot Studio 作成手順（架空例）</a>
+    <a class="lv2" href="#ch4-1">4.1 架空シナリオの設定</a>
+    <a class="lv2" href="#ch4-2">4.2 作成ステップと各ステップの仕様解説</a>
+    <a class="lv1" href="#ch5">第5章 M365 Agents Toolkit 徹底解説 ★重点</a>
+    <a class="lv2" href="#ch5-1">5.1 位置づけと歴史（Teams Toolkit からの進化）</a>
+    <a class="lv2" href="#ch5-2">5.2 提供形態（VS Code / Visual Studio / CLI）</a>
+    <a class="lv2" href="#ch5-3">5.3 対応シナリオ全一覧</a>
+    <a class="lv2" href="#ch5-4">5.4 Microsoft 365 Agents SDK の仕様</a>
+    <a class="lv2" href="#ch5-5">5.5 Agents Playground（ローカルテスト基盤）</a>
+    <a class="lv2" href="#ch5-6">5.6 プロジェクト構造とライフサイクル</a>
+    <a class="lv2" href="#ch5-7">5.7 Microsoft Foundry 連携・TypeSpec・CI/CD</a>
+    <a class="lv1" href="#ch6">第6章 ATK の環境準備（セットアップ手順）</a>
+    <a class="lv1" href="#ch7">第7章 ATK で宣言型エージェントを作る（架空例）</a>
+    <a class="lv2" href="#ch7-1">7.1 シナリオと完成像</a>
+    <a class="lv2" href="#ch7-2">7.2 プロジェクト作成〜プロビジョニング</a>
+    <a class="lv2" href="#ch7-3">7.3 指示文・ナレッジ・会話スターターの実装</a>
+    <a class="lv2" href="#ch7-4">7.4 API アクション（OpenAPI プラグイン）の追加</a>
+    <a class="lv2" href="#ch7-5">7.5 Adaptive Card による応答整形</a>
+    <a class="lv1" href="#ch8">第8章 ATK でカスタムエンジンエージェントを作る（架空例）</a>
+    <a class="lv2" href="#ch8-1">8.1 シナリオとアーキテクチャ</a>
+    <a class="lv2" href="#ch8-2">8.2 作成手順と Agents SDK コードの読み方</a>
+    <a class="lv2" href="#ch8-3">8.3 Playground でのテストと Azure への展開</a>
+    <a class="lv1" href="#ch9">第9章 徹底比較表（項目別）</a>
+    <a class="lv1" href="#ch10">第10章 使い分けの考え方・シナリオ別整理</a>
+    <a class="lv1" href="#ch11">第11章 ライセンス・コストの考え方</a>
+    <a class="lv1" href="#ch12">第12章 本書で確認できていない事項（未確認事項の明示）</a>
+    <a class="lv1" href="#ch13">第13章 参考リンク（公式ドキュメント）</a>
+  </div>
+</section>
+
+<!-- ============================================================ 第1章 -->
+<section class="chapter" id="ch1">
+  <h2>第1章 全体像 —— Microsoft 365 のエージェント開発手段マップ</h2>
+  <p class="h2sub">Copilot Studio と M365 ATK は「対立する製品」ではなく、同じエージェント基盤に対する異なる入口である —— まずこの全体像を押さえます。</p>
+
+  <h3 id="ch1-1"><span class="num">1.1</span>4つの作成手段と本書の対象</h3>
+  <p>Microsoft 365 Copilot を拡張する「エージェント」を作成する手段は、Microsoft Learn の公式整理では次の 4 系統があります。コーディングの度合い（ノーコード → ローコード → プロコード）で並べると全体像が見えます。</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>作成手段</th><th>アプローチ</th><th>概要</th><th>想定ユーザー</th><th>本書での扱い</th></tr>
+    <tr>
+      <td><strong>Agent Builder</strong>（Copilot 内蔵）</td><td><span class="tag no">ノーコード</span></td>
+      <td>Microsoft 365 Copilot / Teams の「エージェントを作成」から、自然言語の記述だけで宣言型エージェントを作る機能。ナレッジ（公開 Web・SharePoint・Copilot コネクタ）追加、画像生成・コードインタープリターが既定で有効。テストペイン内蔵。</td>
+      <td>コーディング経験のない業務ユーザー。個人・グループの生産性向上用途。</td>
+      <td>対象外（比較の文脈でのみ言及）</td>
+    </tr>
+    <tr>
+      <td><strong>SharePoint エージェント</strong></td><td><span class="tag no">ノーコード</span></td>
+      <td>SharePoint サイト上で作る宣言型エージェント。特定サイト・ドキュメントライブラリ・ファイルをスコープとして応答。SharePoint / Teams / M365 Copilot で動作。サイト管理者・所有者権限が必要。</td>
+      <td>サイト所有者・編集者。サイト内コンテンツ特化の Q&amp;A 用途。</td>
+      <td>対象外（比較の文脈でのみ言及）</td>
+    </tr>
+    <tr>
+      <td style="background:var(--cs-bg);"><strong>Copilot Studio</strong></td><td><span class="tag low">ローコード</span></td>
+      <td>Power Platform ファミリーの SaaS 型エージェント開発基盤。ドラッグ&amp;ドロップの GUI でエージェントを構築。宣言型エージェントとカスタムエンジンエージェントの両方を作成可能。Power Platform コネクタによる API 統合、Power Platform パイプラインによる ALM を提供。</td>
+      <td>情報労働者・業務部門ユーザー・市民開発者、および Power Platform に習熟した IT 部門。</td>
+      <td><strong>本書の比較対象（第3〜4章）</strong></td>
+    </tr>
+    <tr>
+      <td style="background:var(--atk-bg);"><strong>Microsoft 365 Agents Toolkit (M365 ATK)</strong></td><td><span class="tag pro">プロコード</span></td>
+      <td>Visual Studio Code / Visual Studio / CLI で使う開発ツール群。宣言型エージェントとカスタムエンジンエージェントの両方に対応し、カスタム API アクション、Adaptive Card、Microsoft 365 Agents SDK、ローカルテスト用の Agents Playground、CI/CD 統合などの高度な機能を提供。</td>
+      <td>プロ開発者。コーディング環境・ソース管理・API 直接統合の完全な制御が必要なチーム。</td>
+      <td><strong>本書の重点対象（第5〜8章）</strong></td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="callout note"><span class="ttl">補足 —— なぜ「二大手法」なのか</span>
+  4 手段のうち Agent Builder と SharePoint エージェントは「宣言型エージェントを簡易に作る」用途に限定されるのに対し、Copilot Studio と M365 ATK は<strong>宣言型・カスタムエンジンの両類型を作成でき、API 統合・アクション・ライフサイクル管理まで踏み込める「本格開発手段」</strong>である点で共通しています。組織としてエージェント開発の標準手段を選定する際、実質的な比較対象となるのがこの 2 つです。</div>
+
+  <h3 id="ch1-2"><span class="num">1.2</span>二大手法の関係を一枚で理解する</h3>
+  <div class="diagram">
+    <div style="text-align:center;font-weight:700;margin-bottom:10px;">開発の入口は違っても、動作先（チャネル）は共通の基盤に乗る</div>
+    <div class="flowbox">
+      <div class="fnode alt">Copilot Studio<br><span style="font-weight:400;font-size:11px;">GUI / ローコード<br>Power Platform 基盤</span></div>
+      <div class="fnode">M365 Agents Toolkit<br><span style="font-weight:400;font-size:11px;">VS Code・VS・CLI / プロコード<br>Agents SDK・任意言語</span></div>
+    </div>
+    <div style="text-align:center;" class="farrow">▼ どちらからも作成できる ▼</div>
+    <div class="flowbox">
+      <div class="fnode gray">宣言型エージェント<br><span style="font-weight:400;font-size:11px;">Copilot のモデル・オーケストレーターを利用</span></div>
+      <div class="fnode gray">カスタムエンジンエージェント<br><span style="font-weight:400;font-size:11px;">独自モデル・独自オーケストレーターを持込</span></div>
+    </div>
+    <div style="text-align:center;" class="farrow">▼ 公開先チャネル ▼</div>
+    <div class="flowbox">
+      <div class="fnode gray">M365 Copilot</div>
+      <div class="fnode gray">Microsoft Teams</div>
+      <div class="fnode gray">Word / PowerPoint</div>
+      <div class="fnode gray">SharePoint</div>
+      <div class="fnode gray">Web / カスタムアプリ</div>
+      <div class="fnode gray">メール・SMS 等<br><span style="font-weight:400;font-size:11px;">(カスタムエンジン+Agents SDK 時)</span></div>
+    </div>
+  </div>
+  <p>重要なのは、<strong>「何を作るか（エージェントの類型）」と「何で作るか（ツール）」は独立した軸</strong>だということです。Copilot Studio でも M365 ATK でも宣言型・カスタムエンジンの両方を作れますが、得意領域・制約・必要スキル・コスト構造が大きく異なります。次章でまず「何を作るか」の二類型を固め、その後に各ツールを解説します。</p>
+
+  <div class="callout warn"><span class="ttl">名称に関する注意</span>
+  <ul style="margin-bottom:0;">
+    <li><strong>Microsoft 365 Agents Toolkit は旧 Teams Toolkit の進化形（改称・拡張版）</strong>です。Web 上の古い記事では「Teams Toolkit」の名称で同じものを指している場合があります。</li>
+    <li>ドキュメント上の略記は「Agents Toolkit」「ATK」が用いられます。本書では「M365 ATK」または「ATK」と表記します。</li>
+    <li>「Microsoft 365 Agents <em>SDK</em>」（コードフレームワーク）と「Microsoft 365 Agents <em>Toolkit</em>」（開発ツール）は別物です。Toolkit が SDK を内蔵サポートする関係にあります（5.4 節）。</li>
+  </ul></div>
+</section>
+
+<!-- ============================================================ 第2章 -->
+<section class="chapter" id="ch2">
+  <h2>第2章 前提概念 —— エージェントの二類型</h2>
+  <p class="h2sub">両ツールの違いを理解する前提として、Microsoft 365 Copilot 拡張性における「宣言型」と「カスタムエンジン」の 2 つのエージェント類型を正確に押さえます。</p>
+
+  <h3 id="ch2-1"><span class="num">2.1</span>宣言型エージェント (Declarative Agent / DA)</h3>
+  <p>宣言型エージェントは、<strong>Microsoft 365 Copilot そのもの（オーケストレーター・基盤モデル・セキュリティ境界）を借りて、その上に「性格・知識・行動」を宣言的に定義する</strong>カスタム版 Copilot です。「宣言的」とは、動作ロジックをコードで書くのではなく、構成ファイル（または GUI）で以下の 3 要素を指定することを意味します。</p>
+  <div class="kv">
+    <div>指示 (Instructions)</div><div>エージェントの役割・口調・応答方針・禁止事項などを自然言語で記述したシステムプロンプト相当の定義。</div>
+    <div>ナレッジ (Knowledge)</div><div>応答の根拠とする知識源。公開 Web 検索、SharePoint / OneDrive のサイト・ファイル、Copilot コネクタ（旧 Graph コネクタ）で取り込んだ外部データ、埋め込みファイルなど。</div>
+    <div>アクション (Actions)</div><div>外部システムの API を呼び出して情報取得や処理実行を行う能力。OpenAPI 仕様に基づく API プラグイン（ATK）や Power Platform コネクタ（Copilot Studio）で定義。</div>
+  </div>
+  <h4>宣言型エージェントの特徴</h4>
+  <ul>
+    <li><strong>ホスティング不要</strong>：推論・オーケストレーションは Microsoft 365 Copilot 基盤側で実行されるため、開発者がサーバーやモデルを用意する必要がない。</li>
+    <li><strong>Microsoft 365 のセキュリティ境界を継承</strong>：応答は利用者本人のアクセス権の範囲でグラウンディングされ、M365 のコンプライアンス（Purview 等）の枠内で動作。</li>
+    <li><strong>モデルは選べない</strong>：Copilot が使用する基盤モデルをそのまま使う。独自モデル・ファインチューニング済みモデルは使用不可（それが必要ならカスタムエンジンへ）。</li>
+    <li><strong>動作場所は Copilot 系サーフェス</strong>：M365 Copilot チャット（および Word・PowerPoint 内の Copilot でもサポートが公式に明記）を主戦場とする。</li>
+    <li><strong>ライセンス面</strong>：M365 Copilot ライセンス保有者に加え、従量課金（メータリング）を有効化すれば Copilot ライセンスのないM365 ユーザーにも（機能制限付きで）配布可能。</li>
+  </ul>
+
+  <h3 id="ch2-2"><span class="num">2.2</span>カスタムエンジンエージェント (Custom Engine Agent / CEA)</h3>
+  <p>カスタムエンジンエージェントは、<strong>オーケストレーター（推論の指揮系統）と AI モデルを開発者側が持ち込む</strong>エージェントです。Copilot の「見た目・入口」に統合されつつ、頭脳は自前という構図です。公式ドキュメントが挙げる特徴は次の 3 点です。</p>
+  <ul>
+    <li><strong>カスタムオーケストレーション</strong> —— ワークフローを独自に定義し、外部システムに接続して知識の取り込みやアクション実行を組み込める。</li>
+    <li><strong>柔軟な AI モデル</strong> —— 基盤モデル、ファインチューニング済みモデル、業界特化 AI などユースケースに合わせて選択できる。</li>
+    <li><strong>プロアクティブな自動化</strong> —— ユーザーの発話を待たず、プログラム側からワークフローを起動し、企業アプリケーション横断でアクションを実行できる。</li>
+  </ul>
+  <h4>カスタムエンジンエージェントの特徴</h4>
+  <ul>
+    <li><strong>ホスティングが必要</strong>：モデル呼び出し・オーケストレーションを実行するアプリケーション（例：Azure 上の Web アプリ）を開発者側が運用する。</li>
+    <li><strong>マルチチャネル</strong>：M365 Copilot・Teams に加え、Web・メール・SMS・サードパーティメッセージングなど 10 以上のチャネルへ展開可能（Agents SDK 利用時）。</li>
+    <li><strong>アプリマニフェスト要件</strong>：アプリ マニフェスト バージョン 1.21 以降が必要（公式明記）。</li>
+    <li><strong>ストリーミング応答の順序制御</strong>：ストリーミング・添付・最終メッセージを混在させる場合、1 ターン 1 ストリーム、<code class="inline">endStream()</code> 後の追加送信禁止など、公式が定める順序制御ルールに従う必要がある（8.2 節で詳述）。</li>
+    <li><strong>プロンプト・応答の保存</strong>：Copilot Chat / Teams におけるカスタムエンジンエージェントのプロンプトと応答は Microsoft 365 製品条件に基づき保存され、管理者はコンテンツ検索や Microsoft Purview で参照・管理できる。</li>
+  </ul>
+
+  <h3 id="ch2-3"><span class="num">2.3</span>二類型 × 二ツールのマトリクス</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th></th><th class="cs-th">Copilot Studio で作る場合</th><th class="atk-th">M365 ATK で作る場合</th></tr>
+    <tr>
+      <td><strong>宣言型エージェント</strong></td>
+      <td>GUI で指示・ナレッジ・アクションを構成。Power Platform コネクタでアクション追加。Adaptive Card はスキーマ 1.6 以前をサポート。</td>
+      <td>JSON マニフェスト（<code class="inline">declarativeAgent.json</code> 等)を直接編集。OpenAPI 仕様による任意 API のアクション化、Adaptive Card の最も高度なオーサリング、CI/CD 統合。</td>
+    </tr>
+    <tr>
+      <td><strong>カスタムエンジンエージェント</strong></td>
+      <td>フルマネージド SaaS として構築。インフラ・ホスティング・ガバナンスを意識せず、テンプレートとコネクタで迅速に構築・展開。オーケストレーターとモデルは Copilot Studio 管理。</td>
+      <td>Microsoft 365 Agents SDK（または Teams SDK）で構築。オーケストレーター（Semantic Kernel / LangChain 等）・モデル（任意）を自由に選択。ホスティングは開発者側（主に Azure）。</td>
+    </tr>
+    <tr>
+      <td><strong>他の作成手段との互換</strong></td>
+      <td>Agent Builder で作ったエージェントの発展形として位置づけ可能（Power Platform ソリューションで管理）。</td>
+      <td>ATK で作ったエージェントは Copilot Studio 等のローコードツールで再利用できない（公式明記の制約）。逆方向の資産流用も想定されていない。</td>
+    </tr>
+  </table>
+  </div>
+  <div class="callout spec"><span class="ttl">公式の推奨整理（どちらの類型をどのツールで作るべきか）</span>
+  Microsoft Learn は宣言型エージェントについて「フル制御・スケーラビリティ・API 直接統合が必要なら Agents Toolkit が最適」「Copilot Studio は部門規模など小〜中規模展開向けの設計」と整理しています。カスタムエンジンエージェントについては「開発リソースに頼らず迅速に構築・スケールしたい組織は Copilot Studio」「高度にカスタマイズされたエージェントやマルチチャネル運用が必要な組織・ISV は Agents SDK（＝ATK）」という整理です。</div>
+</section>
+<!-- ============================================================ 第3章 -->
+<section class="chapter" id="ch3">
+  <h2 style="border-left-color:var(--cs);">第3章 Copilot Studio の仕様解説<span class="chip" style="background:var(--cs);">ローコード</span></h2>
+  <p class="h2sub">比較の基準となる Copilot Studio 側の仕様を整理します（M365 ATK は第5章以降で重点解説）。</p>
+
+  <h3 id="ch3-1"><span class="num">3.1</span>製品の位置づけとアーキテクチャ</h3>
+  <p>Copilot Studio は <strong>Power Platform ファミリーに属するフルマネージド SaaS</strong> のエージェント開発・運用基盤です。旧称 Power Virtual Agents を前身とし、生成 AI オーケストレーションを核とするエージェントプラットフォームへ発展しました。開発者はインフラ・ホスティング・モデル運用を意識せず、ブラウザー上の GUI（<a href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener">copilotstudio.microsoft.com</a>）で構築から公開までを完結できます。</p>
+  <ul>
+    <li><strong>実行基盤・ガバナンスは Power Platform</strong>：エージェントは Power Platform「環境」内に作成され、環境のセキュリティ（DLP ポリシー、環境ロール、Managed Environments）に従う。組織のガバナンス設計（Default 環境の統制、市民開発の可否など）がそのまま適用対象になる。</li>
+    <li><strong>モデルとオーケストレーターは Copilot Studio 管理</strong>：生成オーケストレーション（ユーザー発話からナレッジ検索・アクション選択を自動計画する機構）を内蔵。使用モデルはプラットフォーム側が管理し、開発者が任意モデルへ差し替えることはできない。</li>
+    <li><strong>コンプライアンス内蔵</strong>：公式ドキュメントは「Power Platform 経由のビルトインコンプライアンス」「合理化された展開・管理こそが本当の価値」と位置づけている。</li>
+  </ul>
+
+  <h3 id="ch3-2"><span class="num">3.2</span>構成要素（ナレッジ・トピック・アクション・チャネル）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>構成要素</th><th>仕様概要</th></tr>
+    <tr><td><strong>ナレッジ (Knowledge)</strong></td><td>SharePoint サイト/ファイル、公開 Web サイト、アップロードファイル、Dataverse、Copilot コネクタ経由の外部データなどを知識源として追加。M365 データおよび Copilot コネクタのコンテンツへの<strong>ネイティブアクセス</strong>を持つ点が公式に明記されており、プロコード（Graph API / Retrieval API 経由）より簡便。</td></tr>
+    <tr><td><strong>トピック (Topics)</strong></td><td>特定の話題・フレーズをトリガーに起動する会話フロー。ノード（質問・条件分岐・アクション呼出・メッセージ）をキャンバス上でドラッグ&amp;ドロップして構成。生成 AI に任せる部分と、厳密に統制した定型フローを組み合わせられるのが特徴。</td></tr>
+    <tr><td><strong>アクション (Actions/Tools)</strong></td><td>Power Platform コネクタ（数百種のプリビルトコネクタ）、エージェントフロー、プロンプト（AI Builder）、REST API（カスタムコネクタ）などを呼び出せる。「プラグアンドプレイの API 統合」が最大の強み。</td></tr>
+    <tr><td><strong>チャネル (Channels)</strong></td><td>M365 Copilot、Teams、パートナーアプリ、モバイルアプリ、カスタム Web サイト等へ公開可能。カスタムエンジンエージェントとしての公開範囲は「自組織」（ISV ストア配布は不可 —— ストア公開は Teams SDK / Agents SDK / Foundry 製のみ）。</td></tr>
+    <tr><td><strong>テスト</strong></td><td>作成画面に組み込みのテストエージェント（テストパネル）があり、リアルタイムで動作確認できる。アクティビティマップで実行過程（どのナレッジ・アクションが呼ばれたか）を追跡可能。</td></tr>
+    <tr><td><strong>分析</strong></td><td>利用状況・解決率・エスカレーション率などの分析ダッシュボードを内蔵。</td></tr>
+  </table>
+  </div>
+
+  <h3 id="ch3-3"><span class="num">3.3</span>ALM・ガバナンス・制約事項</h3>
+  <h4>ALM（アプリケーションライフサイクル管理）</h4>
+  <ul>
+    <li>エージェントは Power Platform <strong>ソリューション</strong>に格納して環境間（開発 → テスト → 本番）を移送する。</li>
+    <li>ソース管理・CI/CD は <strong>Power Platform パイプライン、ネイティブ Git 統合、Copilot ALM Starter テンプレート</strong>でサポートされるが、公式自身が「ATK のプロジェクトベースワークフローに比べ統合度は低い」と評価している。</li>
+  </ul>
+  <h4>公式ドキュメントに明記された制約（対 ATK 比較）</h4>
+  <ul>
+    <li><strong>開発者制御の制限</strong>：API 呼び出し・アクション・応答フォーマットの微調整はプロコード環境より制限される。</li>
+    <li><strong>Adaptive Card はスキーマ 1.6 以前</strong>：メッセージ・質問・API データ表示に利用可能だが、高度なオーサリングシナリオは ATK の方が容易。</li>
+    <li><strong>機能ロールアウトが遅い</strong>：新機能は ATK に先に来て、Copilot Studio / Agent Builder には遅れて展開されることがある。</li>
+    <li><strong>小規模展開向けの設計</strong>：公式は「部門レベルソリューションなど小規模展開向けにデザインされている」と整理。</li>
+  </ul>
+  <div class="callout note"><span class="ttl">ガバナンス上の留意（Power Platform 基盤ゆえの論点）</span>
+  Copilot Studio の採用は「Power Platform ガバナンス」の論点（環境戦略、DLP、共有制御、ライセンス課金境界）を伴います。エージェントの共有制限設定は「組織全体共有リンクの作成者制限」のみで個別共有は対象外である等、管理設定には仕様上のギャップも存在します。組織で採用する場合は Power Platform 管理センターでの統制設計とセットで検討する必要があります。</div>
+</section>
+
+<!-- ============================================================ 第4章 -->
+<section class="chapter" id="ch4">
+  <h2 style="border-left-color:var(--cs);">第4章 Copilot Studio 作成手順（架空例）<span class="chip" style="background:var(--cs);">ハンズオン</span></h2>
+  <p class="h2sub">架空の企業シナリオを題材に、Copilot Studio での宣言型エージェント作成手順を追いながら、各ステップの背後にある仕様を解説します。</p>
+
+  <h3 id="ch4-1"><span class="num">4.1</span>架空シナリオの設定</h3>
+  <div class="callout note"><span class="ttl">架空シナリオ（本書全体で共通利用）</span>
+  <strong>株式会社ソラリス設備サービス（架空）</strong>：ビル空調設備の保守・メンテナンスを全国展開する従業員 1,000 名の企業。M365 E3 を全社導入し、Microsoft 365 Copilot ライセンスを全ユーザーに割り当て済み。以下の 3 つのエージェントを作りたい：
+  <ol style="margin-bottom:0;">
+    <li><strong>保守契約 Q&amp;A エージェント</strong> —— 営業・CS 部門が契約プラン・SLA・料金体系を即答できるようにする。（→ 本章で Copilot Studio により作成）</li>
+    <li><strong>点検ハンドブックエージェント</strong> —— フィールドエンジニアが点検手順・安全基準を参照し、社内の「設備台帳 API」から機器情報を取得できるようにする。（→ 第7章で ATK により宣言型として作成）</li>
+    <li><strong>フィールド報告アシスタント</strong> —— 作業報告の下書きを対話で生成し、Teams と社外向け Web ポータルの両方で使えるようにする。独自の応答ロジックとモデル制御が必要。（→ 第8章で ATK＋Agents SDK によりカスタムエンジンとして作成）</li>
+  </ol></div>
+
+  <h3 id="ch4-2"><span class="num">4.2</span>作成ステップと各ステップの仕様解説</h3>
+  <p>「保守契約 Q&amp;A エージェント」を Copilot Studio で作成する流れです。各ステップの末尾に、そのステップが例示している<strong>仕様ポイント</strong>を付記します。</p>
+
+  <div class="steps cs-steps">
+    <div class="step"><span class="st">Copilot Studio にサインインし、環境を選択する</span>
+    ブラウザーで <a href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener">copilotstudio.microsoft.com</a> にアクセスし、右上の環境ピッカーで作成先の Power Platform 環境を選ぶ。<br>
+    <strong>仕様ポイント</strong>：エージェントの「置き場所」は Power Platform 環境。どの環境で作るかにより、適用される DLP ポリシー・共有ポリシー・Dataverse 容量消費・ALM 経路が決まる。組織統制上は Default 環境ではなく専用環境での作成が望ましいとされる（環境設計は組織のガバナンス方針に依存）。</div>
+
+    <div class="step"><span class="st">「作成」→「新しいエージェント」で対話式に骨格を作る</span>
+    「エージェントを作成」画面では、自然言語での対話（Describe）か、手動構成（Configure）でエージェント名・説明・指示（Instructions）を定義する。ここでは名称「保守契約Q&Aエージェント」、指示に「あなたはソラリス設備サービスの保守契約に関する質問に答えるアシスタントです。契約プランの違い・SLA・料金は必ずナレッジソースの記載に基づいて回答し、記載がない場合は『契約管理部に確認してください』と案内してください。」のように入力する。<br>
+    <strong>仕様ポイント</strong>：この画面で定義する名前・説明・指示は、宣言型エージェントの 3 要素のうち「指示 (Instructions)」に相当する。ATK では同じ内容を <code class="inline">declarativeAgent.json</code> と <code class="inline">instruction.txt</code> に手書きすることになる（7.3 節と対比されたい）。</div>
+
+    <div class="step"><span class="st">ナレッジソースを追加する</span>
+    「ナレッジ」タブ →「知識を追加」で、契約書式・料金表・SLA 文書を格納した SharePoint サイト（例：<code class="inline">https://solaris.sharepoint.com/sites/contracts</code>）を追加する。必要に応じ公開 Web サイトやファイルアップロードも追加できる。<br>
+    <strong>仕様ポイント</strong>：Copilot Studio は M365 コンテンツへの<strong>ネイティブアクセス</strong>を持つ（Graph API を書かずに SharePoint を知識源にできる）。応答は利用者本人の SharePoint アクセス権に従うため、閲覧権限のない文書の内容が漏れることはない —— これは M365 Copilot 基盤の権限トリミングの継承であり、宣言型エージェント共通の性質。</div>
+
+    <div class="step"><span class="st">動作の統制が必要な話題は「トピック」で定型化する</span>
+    生成 AI 任せにしたくない話題（例：解約手続きの案内）は、トピックを作成しトリガーフレーズ（「解約したい」等）とフロー（本人確認 → 手続き説明 → 担当部門への案内）をキャンバスで構成する。<br>
+    <strong>仕様ポイント</strong>：トピック機構は Copilot Studio 固有の強み。宣言型エージェントを ATK で作る場合、この種の「厳密に統制された会話フロー」を宣言的に書く仕組みはなく、指示文の工夫か、カスタムエンジン化（コードでの制御）が必要になる。統制フローの要否はツール選定の分岐点の一つ。</div>
+
+    <div class="step"><span class="st">アクション（ツール）を追加する</span>
+    「アクション」から Power Platform コネクタ（例：Dataverse の契約テーブル照会、Outlook でのメール送信）やエージェントフローを追加する。コネクタは接続（Connection）を作成して認証し、パラメーターをマッピングするだけで呼び出せる。<br>
+    <strong>仕様ポイント</strong>：数百種のプリビルトコネクタによる「プラグアンドプレイ API 統合」は ATK にない強み（ATK は Power Platform コネクタ非対応 —— 公式明記）。逆に、コネクタに存在しない社内 API はカスタムコネクタの作成が必要で、その場合 OpenAPI を直接扱える ATK との差は縮む。またコネクタの種別（標準/プレミアム）によりライセンス課金の境界が生じ得る点は Power Platform 共通の論点。</div>
+
+    <div class="step"><span class="st">テストパネルで動作確認する</span>
+    画面右の組み込みテストエージェントで「フルメンテナンス契約とポイント契約の違いは？」等を試行し、アクティビティマップでどのナレッジ・アクションが使われたかを確認する。<br>
+    <strong>仕様ポイント</strong>：ビルトインのリアルタイムテストは公式が挙げる Copilot Studio の Pros の一つ。ATK 側の対応物は Agents Playground（5.5 節）とサイドローディングによる実機確認。</div>
+
+    <div class="step"><span class="st">公開（Publish）してチャネルに接続する</span>
+    「公開」を実行後、「チャネル」で Teams + M365 Copilot チャネルを有効化し、組織カタログへの提出（管理者承認）または共有リンクで展開する。<br>
+    <strong>仕様ポイント</strong>：公開先は「自組織」スコープ。Microsoft ストア（ISV 配布）へは出せない。管理者は Microsoft 365 管理センター側で組織カタログへの展開を承認・ブロックできる。エージェントの共有制御には仕様上の制約（個別共有は管理設定の対象外）があるため、広く共有され得る前提で設計する。</div>
+  </div>
+
+  <div class="callout spec"><span class="ttl">この手順が示す Copilot Studio の本質</span>
+  7 ステップすべてがブラウザー内で完結し、コード・ローカル環境・ホスティングが一切登場しない —— これが「フルマネージド SaaS」の意味です。引き換えに、各ステップの自由度（モデル選択、応答整形、API 呼び出しの微調整、ソース管理）はプラットフォームの提供範囲に制約されます。この対比を頭に置いて、次章からの M365 ATK 解説を読むと両者の性格差が明確になります。</div>
+</section>
+<!-- ============================================================ 第5章 -->
+<section class="chapter" id="ch5">
+  <h2>第5章 Microsoft 365 Agents Toolkit 徹底解説<span class="chip">★ 本書の重点</span></h2>
+  <p class="h2sub">プロコード開発の中核ツールである M365 ATK について、位置づけ・提供形態・対応シナリオ・SDK・テスト基盤・プロジェクト構造・周辺エコシステムまでを網羅的に解説します。</p>
+
+  <h3 id="ch5-1"><span class="num">5.1</span>位置づけと歴史（Teams Toolkit からの進化）</h3>
+  <p>Microsoft 365 Agents Toolkit は、公式ドキュメントの定義では「<strong>Microsoft 365 Copilot・Teams・Office・Web・サードパーティメッセージングチャネルにまたがって動作する、エンタープライズ対応のエージェントとアプリを構築するためのツール群（suite of tools）</strong>」です。プロジェクトの雛形生成（スキャフォールディング）、テスト、デプロイを内蔵し、Microsoft 365 Agents SDK・Azure AI Foundry・TypeSpec for Copilot といった AI ツールとの統合を備えます。</p>
+  <h4>Teams Toolkit からの進化</h4>
+  <ul>
+    <li>ATK は <strong>Teams Toolkit の進化形（evolution）</strong>として公式に位置づけられています。Teams アプリ開発ツールだったものが、Copilot 時代のエージェント開発を主軸に再編・改称されました。</li>
+    <li>従来の Teams Toolkit が担っていた機能 —— Teams / Outlook / M365 Copilot アプリを횡断する「<strong>write once, run everywhere</strong>」型の統合アプリ開発、Office アドイン開発、Microsoft 365 ストア・管理センター経由の一元的なパッケージング・配布・管理 —— も引き続きサポートします。</li>
+    <li>さらに、簡素化された SSO 認証、データストレージ・サーバーレス関数の統合サポート、<strong>GitHub / Azure DevOps 向け CI/CD アクション</strong>を提供します。</li>
+  </ul>
+  <div class="callout note"><span class="ttl">「Toolkit」「SDK」「Playground」の三点セットで理解する</span>
+  <ul style="margin-bottom:0;">
+    <li><strong>Agents Toolkit</strong>：IDE 拡張＋CLI。プロジェクト生成・デバッグ・プロビジョニング・デプロイ・公開を担う「開発ツール」。</li>
+    <li><strong>Agents SDK</strong>：カスタムエンジンエージェントの実装に使う「コードフレームワーク」（5.4 節）。Toolkit が内蔵サポート。</li>
+    <li><strong>Agents Playground</strong>：ローカルテスト用サンドボックス（5.5 節)。Toolkit に統合。</li>
+  </ul></div>
+
+  <h3 id="ch5-2"><span class="num">5.2</span>提供形態（VS Code / Visual Studio / CLI）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>形態</th><th>説明（公式定義）</th><th>主な対象</th></tr>
+    <tr><td><strong>Visual Studio Code 拡張機能</strong></td><td>TypeScript / JavaScript 開発に最適化された ATK 拡張。VS Code Marketplace から「Microsoft 365 Agents Toolkit」をインストール。</td><td>TS/JS 開発者（本書の手順例はこの形態を使用。参照したチュートリアルの UI は Release 版 6.0 に基づく）</td></tr>
+    <tr><td><strong>Visual Studio ワークロード</strong></td><td>.NET 開発に最適化された ATK ワークロード。Visual Studio インストーラーから追加。</td><td>C# / .NET 開発者</td></tr>
+    <tr><td><strong>CLI</strong></td><td>ターミナルおよび CI/CD プロセス向けのテキストベースインターフェイス。</td><td>自動化・パイプライン構築、CUI 志向の開発者</td></tr>
+  </table>
+  </div>
+
+  <h3 id="ch5-3"><span class="num">5.3</span>対応シナリオ全一覧</h3>
+  <p>ATK が生成・管理できるプロジェクトは「エージェント」に限りません。公式が示す対応範囲は次の通りです。</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>シナリオ</th><th>内容</th><th>公開先チャネル</th></tr>
+    <tr><td><strong>宣言型エージェント</strong></td><td>M365 Copilot の AI スタック（モデル・オーケストレーター）をフル活用するエージェント。JSON マニフェストで宣言的に定義。</td><td>Microsoft 365 Copilot、SharePoint</td></tr>
+    <tr><td><strong>カスタムエンジンエージェント</strong></td><td>Agents SDK（または Teams SDK）で実装する独自エンジンのエージェント。</td><td>M365 Copilot、Teams、Web、SMS、メール、ほか 10 以上のメッセージングチャネル</td></tr>
+    <tr><td><strong>Teams / Outlook / M365 Copilot アプリ</strong></td><td>タブ・ボット・メッセージ拡張などの統合アプリ（write once, run everywhere）。</td><td>Teams、Outlook、Microsoft 365 Copilot アプリ</td></tr>
+    <tr><td><strong>Office アドイン</strong></td><td>Word / Excel / PowerPoint 等を拡張するアドイン。</td><td>Office アプリケーション</td></tr>
+  </table>
+  </div>
+  <p>完成物は ATK の公開機能を通じて <strong>Microsoft ストア（コマーシャルマーケットプレイス）、組織カタログ、個人利用</strong>のいずれにも公開できます。ストア公開が可能なのは Teams SDK / Agents SDK / Foundry で構築したエージェントのみで、Copilot Studio 製エージェントはストア公開できません（公式明記）。</p>
+
+  <h3 id="ch5-4"><span class="num">5.4</span>Microsoft 365 Agents SDK の仕様</h3>
+  <p>Agents SDK は、カスタムエンジンエージェント実装のための<strong>会話エージェント開発フレームワーク</strong>です。公式は「ユーザーがメッセージを送る場所（Teams・Web サイト・Slack 等）と、それに応答するロジックの間の<strong>配管（plumbing layer）</strong>」と説明しています。</p>
+  <h4>対応言語（公式明記）</h4>
+  <ul>
+    <li><strong>C#</strong> —— .NET 8.0 SDK</li>
+    <li><strong>JavaScript</strong> —— Node.js 18 以降</li>
+    <li><strong>Python</strong> —— 3.9〜3.11</li>
+  </ul>
+  <h4>SDK が解決する 3 つの問題（公式の整理）</h4>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>問題</th><th>SDK の解決策</th></tr>
+    <tr><td><strong>① エージェントを複数の場所で動かしたい</strong><br>Teams・M365 Copilot・自社サイト・Slack・Facebook Messenger 等、チャネルごとにメッセージ形式・認証・接続プロトコルが異なる。</td><td><strong>チャネル抽象化レイヤー</strong>。エージェントロジックを一度書けば、SDK が各チャネルの期待する形式との相互変換を担う。チャネル追加時にコアロジックの書き換えは不要。</td></tr>
+    <tr><td><strong>② 特定の AI サービスにロックインされたくない</strong><br>AI サービスの選択（Azure AI Foundry、OpenAI、Semantic Kernel 等）は頻繁に変わり得る。</td><td><strong>AI 非依存（AI-agnostic）設計</strong>。SDK はメッセージ受信・状態管理・イベントルーティングの足場のみ提供し、「何が応答を生成するか」を規定しない。任意の AI サービス・オーケストレーションライブラリを差し込める。</td></tr>
+    <tr><td><strong>③ 会話状態の管理が難しい</strong><br>追い質問、2 ターン前への言及、中断と再開などの文脈管理は自作するとバグの温床。</td><td><strong>組み込みの状態・ストレージ管理</strong>。「ターン（会話の作業単位）」の概念を導入し、ターン横断の状態を追跡。永続化層を自前で配線する必要がない。</td></tr>
+  </table>
+  </div>
+  <h4>動作原理（メッセージ 1 件が届いたとき SDK がすること）</h4>
+  <ol>
+    <li>チャネル（Teams・Web チャット・Slack 等）からメッセージを受信し、<strong><code class="inline">Activity</code> という共通形式に正規化</strong>する。</li>
+    <li>Activity を適切な<strong>ハンドラーへルーティング</strong>する（メッセージ Activity はメッセージハンドラー、会話参加イベントは別のハンドラー、など）。</li>
+    <li>応答を同じチャネルへ、そのチャネルの形式に<strong>翻訳して返送</strong>する。</li>
+  </ol>
+  <p>開発者は関心のある Activity 種別のハンドラーだけを書き、認証・形式変換・チャネル接続は SDK が処理します。オーケストレーションには Semantic Kernel や LangChain などのフレームワークを組み合わせるのが典型で、任意の AI モデル・サービスと統合できます。</p>
+  <div class="callout warn"><span class="ttl">SDK が「やらないこと」（公式明記）</span>
+  Agents SDK は AI モデルでも、オーケストレーションエンジンでも、ノーコードビルダーでもありません。「エージェントが何を言うか」は決めず、それは開発者が接続する AI サービス・ビジネスロジックの仕事です。SDK は「メッセージをそのロジックへ確実に届け、会話状態を保ったままチャネル横断で返す」フレームワークです。この設計思想が、モデル・オーケストレーターまで一体提供する Copilot Studio との最大の思想的相違です。</div>
+
+  <h3 id="ch5-5"><span class="num">5.5</span>Agents Playground（ローカルテスト基盤）</h3>
+  <p>Agents Playground は、AI エージェントおよび従来型ボットを<strong>ローカル開発環境でテスト・デバッグするための統合サンドボックス</strong>です（npm パッケージとしても提供）。公式が挙げる特徴は次の通りです。</p>
+  <ul>
+    <li><strong>Microsoft 365 開発者テナントが不要</strong> —— テナントへのサイドローディングなしで動作確認できる。</li>
+    <li><strong>トンネリングサービス（ngrok 等）が不要</strong> —— ローカルポートを外部公開せずにテスト可能。</li>
+    <li><strong>アプリ／ボット登録が不要</strong> —— Azure Bot 登録などの事前手続きなしで反復開発に入れる。</li>
+    <li><strong>Teams の見た目・挙動をシミュレート</strong> —— 現実的なテスト環境として Teams のルック&amp;フィールを再現。</li>
+    <li><strong>モックデータとカスタムアクティビティトリガー</strong> —— 複雑なシナリオ（会話参加イベント等）を擬似的に発火させて検証できる。</li>
+  </ul>
+  <div class="callout spec"><span class="ttl">比較上の意味</span>
+  Copilot Studio のテストパネルは「クラウド上の実物」をテストするのに対し、Playground は「ローカルの開発中コード」を高速反復でテストします。テナント・登録・トンネル不要という 3 点は、企業テナントの統制が厳しく開発者へのテナント権限付与が難しい組織（サイドローディング許可が下りにくい環境）での開発着手障壁を大きく下げます。ただし Playground は最終確認の代替にはならず、実チャネル（M365 Copilot / Teams）でのサイドローディング確認は依然必要です。</div>
+
+  <h3 id="ch5-6"><span class="num">5.6</span>プロジェクト構造とライフサイクル</h3>
+  <h4>宣言型エージェントプロジェクトの標準構造</h4>
+  <p>ATK（VS Code 版）で宣言型エージェントを生成すると、概ね次の構造のプロジェクトが作られます（テンプレート・バージョンにより差異あり。以下は代表的な構成の説明であり、ファイル名・細部は生成されたプロジェクトの実物を正とすること）。</p>
+  <pre><span class="cm">my-agent/</span>
+├── <span class="fn">m365agents.yml</span>          <span class="cm"># ライフサイクル定義（provision/deploy/publish の自動化ステップ）</span>
+├── <span class="fn">m365agents.local.yml</span>    <span class="cm"># ローカルデバッグ用のライフサイクル定義</span>
+├── <span class="fn">env/</span>
+│   ├── <span class="fn">.env.dev</span>            <span class="cm"># dev 環境の環境変数（テナント ID、アプリ ID 等が provision で書き込まれる）</span>
+│   └── <span class="fn">.env.local</span>          <span class="cm"># ローカル環境の環境変数</span>
+├── <span class="fn">appPackage/</span>
+│   ├── <span class="fn">manifest.json</span>       <span class="cm"># アプリマニフェスト（Teams/M365 アプリとしての宣言。copilotAgents で DA を参照）</span>
+│   ├── <span class="fn">declarativeAgent.json</span> <span class="cm"># 宣言型エージェント マニフェスト（名前・説明・指示・能力・アクション）</span>
+│   ├── <span class="fn">instruction.txt</span>     <span class="cm"># 指示文の本体（declarativeAgent.json から参照）</span>
+│   ├── <span class="fn">color.png / outline.png</span> <span class="cm"># アイコン</span>
+│   └── <span class="fn">(apiSpecificationFile/ ai-plugin.json 等)</span> <span class="cm"># アクション追加時の OpenAPI 定義とプラグインマニフェスト</span>
+└── <span class="fn">.vscode/</span>                <span class="cm"># デバッグ構成（起動プロファイル）</span></pre>
+  <ul>
+    <li><strong><code class="inline">m365agents.yml</code></strong> は ATK の自動化の心臓部で、Provision / Deploy / Publish 各段階で実行するアクション（アプリ登録の作成、マニフェストの検証、アプリパッケージの zip 化、テナントへのアップロード等）を宣言的に記述します。IaC 的にレビュー・バージョン管理できるのがローコードツールとの大きな違いです。</li>
+    <li><strong>環境の多重化</strong>：<code class="inline">env/.env.local</code>・<code class="inline">.env.dev</code> のように環境別の変数ファイルを持ち、同一コードベースから複数環境（local / dev / 本番等）へ展開する設計。環境の追加も可能です。</li>
+    <li><strong>マニフェストの二層構造</strong>：「M365 アプリとしての宣言（<code class="inline">manifest.json</code>）」と「エージェントとしての宣言（<code class="inline">declarativeAgent.json</code>）」が分離しています。カスタムエンジンエージェントの場合、アプリマニフェストはバージョン 1.21 以降が必要です。</li>
+  </ul>
+  <h4>ライフサイクル 3 段階（Lifecycle ペイン）</h4>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>段階</th><th>行うこと</th></tr>
+    <tr><td><strong>Provision（プロビジョニング）</strong></td><td>テナント／クラウド上に必要なリソースを作成・登録する。宣言型エージェントではアプリパッケージの検証・作成とテナントへの登録（サイドロード）。カスタムエンジンでは Azure リソース（Bot 登録、App Service 等）の作成を含む。</td></tr>
+    <tr><td><strong>Deploy（デプロイ）</strong></td><td>コード成果物をホスティング先（Azure 等）へ配置する。ホスティング不要の宣言型エージェントでは実質的に登録更新が中心。</td></tr>
+    <tr><td><strong>Publish（公開）</strong></td><td>組織カタログ（管理者承認フロー）や Microsoft ストアへの提出を行う。</td></tr>
+  </table>
+  </div>
+
+  <h3 id="ch5-7"><span class="num">5.7</span>Microsoft Foundry 連携・TypeSpec・CI/CD</h3>
+  <h4>Microsoft Foundry（旧 Azure AI Foundry）エージェントの M365 統合</h4>
+  <p>既に Foundry（Agent Framework SDK ——旧 Semantic Kernel—— で構築・運用）にエージェント資産を持つ組織は、それを M365 Copilot / Teams に露出させる 2 方式が用意されています。</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>方式</th><th>内容</th><th>適する場面</th></tr>
+    <tr><td><strong>Foundry ポータルから直接公開</strong></td><td>最小限のセットアップで M365 Copilot / Teams へ公開。Azure Bot Service と Entra ID を自動プロビジョニングし、配布用にパッケージ化。</td><td>最小のコード変更で迅速に展開・検証したい場合</td></tr>
+    <tr><td><strong>ATK 経由で統合（プロキシアプリ）</strong></td><td>ATK で構築するプロキシアプリを介して既存 Foundry エージェントを M365 Copilot に接続。高度なカスタマイズ・デバッグ・マルチ環境展開が可能。</td><td>カスタムロジック・SSO・マネージドインフラが必要な場合</td></tr>
+  </table>
+  </div>
+  <p>いずれの方式も、Foundry Agent Service を Bot／プロキシ層経由で M365 Copilot に接続する構図です。</p>
+  <h4>TypeSpec for Copilot</h4>
+  <p>ATK は TypeSpec for Copilot との統合を公式にうたっています。TypeSpec は API やエージェント定義を型付きの DSL で記述し、そこからマニフェスト等を生成するアプローチで、JSON の手書きに比べ型検証・再利用性の面で優位です。（本書では詳細仕様まで検証していないため、利用時は公式ドキュメントを参照のこと。）</p>
+  <h4>CI/CD</h4>
+  <ul>
+    <li>ATK は <strong>GitHub および Azure DevOps 向けの CI/CD アクション</strong>の統合サポートを提供します。</li>
+    <li>CLI 形態がパイプラインからの実行（検証・パッケージ・プロビジョニング・デプロイ）を担います。</li>
+    <li>ソース管理・プルリクエスト・CI/CD を通じたチーム開発は、公式比較表で ATK の代表的な Pros（「Version control and collaboration」）に挙げられています。</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 第6章 -->
+<section class="chapter" id="ch6">
+  <h2>第6章 M365 ATK の環境準備（セットアップ手順）</h2>
+  <p class="h2sub">第7〜8章のハンズオンに入る前に必要な、開発環境・テナント側の準備を整理します。</p>
+
+  <h3><span class="num">6.1</span>必要要件の全体像</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>区分</th><th>要件</th><th>備考</th></tr>
+    <tr><td rowspan="3"><strong>テナント側</strong></td><td>Microsoft 365 サブスクリプション（<strong>サイドローディング＝カスタムアプリのアップロード許可が有効</strong>であること）</td><td>ATK からエージェントをテナントに登録するために必須。組織テナントで許可されない場合は開発用サンドボックスを利用。</td></tr>
+    <tr><td>Microsoft 365 Copilot が利用可能であること（宣言型エージェントのフル機能テスト時）</td><td>開発環境の選択肢は、(a) Copilot 付きサンドボックス組織（TAP メンバーシップ経由の限定プレビュー）、(b) M365 Copilot ライセンスを持つ適格な本番環境、の 2 つが公式に示されている。</td></tr>
+    <tr><td>Microsoft 365 Government テナントでないこと</td><td>GCC 等の Government テナントでは ATK 経由のエージェント公開は非サポート（公式明記）。</td></tr>
+    <tr><td rowspan="3"><strong>開発端末側</strong></td><td>Visual Studio Code（または Visual Studio / CLI）</td><td>本書の手順は VS Code 前提。</td></tr>
+    <tr><td>Microsoft 365 Agents Toolkit 拡張機能</td><td>VS Code Marketplace からインストール。本書が参照したチュートリアルは Release 版 6.0 の UI に基づく。</td></tr>
+    <tr><td>Node.js（TS/JS 開発時）／.NET 8.0 SDK（C# 開発時）／Python 3.9〜3.11（Python 開発時）</td><td>言語は作る対象で決まる。宣言型エージェントのみ（アクションなし）ならランタイム実行コードは不要だが、テンプレートのツール実行に Node.js を要する場合がある。</td></tr>
+    <tr><td><strong>クラウド側（任意）</strong></td><td>Azure サブスクリプション</td><td>宣言型エージェントだけなら不要。カスタムエンジンエージェントのホスティング（App Service / Functions / Container 等）と Azure Bot Service 登録に必要。</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">6.2</span>セットアップ手順（VS Code / TypeScript 系）</h3>
+  <div class="steps">
+    <div class="step"><span class="st">Node.js をインストールする</span>
+    <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> から LTS 版をインストール（Agents SDK の JavaScript 対応は Node.js 18 以降）。<code class="inline">node -v</code> でバージョン確認。</div>
+    <div class="step"><span class="st">Visual Studio Code をインストールする</span>
+    <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a> から入手。</div>
+    <div class="step"><span class="st">Microsoft 365 Agents Toolkit 拡張をインストールする</span>
+    VS Code の拡張機能ビューで「<strong>Microsoft 365 Agents Toolkit</strong>」を検索しインストール。インストール後、左のアクティビティバーに ATK のアイコンが追加される。安定運用なら Release 版、新機能検証なら Pre-release 版を選択（UI が異なる場合がある）。</div>
+    <div class="step"><span class="st">Microsoft 365 アカウントでサインインする</span>
+    ATK サイドバーの「Accounts」で Microsoft 365 アカウントにサインイン。ここで「Custom App Upload（サイドローディング）」が有効かどうかのチェック結果が表示される。無効の場合はテナント管理者に Teams 管理センターでのカスタムアプリポリシー許可を依頼するか、開発用テナントを用意する。</div>
+    <div class="step"><span class="st">（カスタムエンジン開発時のみ）Azure アカウントでサインインする</span>
+    同じく「Accounts」から Azure にサインイン。Provision 時にサブスクリプション・リソースグループを選択できるようになる。</div>
+    <div class="step"><span class="st">（CLI 利用時）Agents Toolkit CLI をインストールする</span>
+    ATK には CLI 形態があり、ターミナル・CI/CD からプロジェクト生成やライフサイクル操作を実行できる。導入コマンド・パッケージ名はバージョンで変わり得るため、公式の CLI ドキュメント（<a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/teams-toolkit-cli" target="_blank" rel="noopener">Agents Toolkit command line interface</a>）を参照。</div>
+  </div>
+
+  <div class="callout warn"><span class="ttl">組織テナントで開発する場合の統制上の論点</span>
+  ATK 開発の最初の関門は多くの場合ツールではなく<strong>テナント側の許可</strong>です。(1) カスタムアプリのアップロード（サイドローディング）許可、(2) 組織カタログへの公開承認フロー、(3) Entra ID アプリ登録の可否（API 認証を伴う場合）、の 3 点は事前に管理部門と合意しておかないと、コードが完成しても検証・展開できません。Playground（5.5 節）はこのうち (1) なしでローカル反復を可能にしますが、実機確認・公開段階では必ず必要になります。</div>
+</section>
+<!-- ============================================================ 第7章 -->
+<section class="chapter" id="ch7">
+  <h2>第7章 ATK で宣言型エージェントを作る（架空例）<span class="chip">ハンズオン</span></h2>
+  <p class="h2sub">架空の「点検ハンドブックエージェント」を題材に、プロジェクト作成 → 指示・ナレッジ定義 → API アクション追加 → Adaptive Card 整形までの一連の流れと、各ファイルの仕様を解説します。</p>
+
+  <div class="callout warn"><span class="ttl">コード例の位置づけ（重要）</span>
+  本章・次章のコード例は、公式ドキュメント・公開スキーマの構造に基づいて<strong>仕様理解のために構成した例示</strong>です。スキーマバージョン・プロパティ名・パッケージ名はリリースにより変わり得るため、実際の開発では <strong>ATK が生成した実物のテンプレート</strong>と<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/" target="_blank" rel="noopener">公式リファレンス</a>を正としてください。本書執筆時点で例示に用いる宣言型エージェント マニフェストのスキーマ版数は v1.5 系としていますが、これより新しい版が存在する可能性があります（第12章参照）。</div>
+
+  <h3 id="ch7-1"><span class="num">7.1</span>シナリオと完成像</h3>
+  <p><strong>点検ハンドブックエージェント</strong>（ソラリス設備サービス〔架空〕）の要件：</p>
+  <ul>
+    <li>フィールドエンジニアが M365 Copilot チャットから、点検手順書・安全基準（SharePoint 格納）について質問できる。</li>
+    <li>「機番 AC-1024 の仕様は？」のような質問に対し、社内の<strong>設備台帳 API</strong>（架空の REST API）を呼び出して機器情報を取得し、Adaptive Card で整形表示する。</li>
+    <li>M365 Copilot ライセンスは全社員に割当済みの前提（宣言型エージェントのフル機能が利用可能）。</li>
+  </ul>
+  <p>この要件は「ナレッジ＝SharePoint」「アクション＝独自 REST API」「表示＝Adaptive Card」という宣言型エージェントの 3 要素をすべて含み、かつ<strong>Power Platform コネクタが存在しない社内 API の統合</strong>という、公式が ATK の得意領域とする状況（OpenAPI による任意 API 統合）に該当します。</p>
+
+  <h3 id="ch7-2"><span class="num">7.2</span>プロジェクト作成〜プロビジョニング</h3>
+  <p>公式チュートリアル（Create declarative agents using Microsoft 365 Agents Toolkit）の手順に沿って進めます。</p>
+  <div class="steps">
+    <div class="step"><span class="st">VS Code で ATK を開き、「Create a New Agent/App」を選択</span>
+    アクティビティバーの Microsoft 365 Agents Toolkit アイコン → <strong>Create a New Agent/App</strong> をクリックする。</div>
+    <div class="step"><span class="st">プロジェクト種別として「Declarative Agent」を選択</span>
+    表示されるプロジェクトタイプの一覧から <strong>Declarative Agent</strong> を選ぶ。（同じ入口に カスタムエンジンエージェント、Teams アプリ、Office アドイン等のテンプレートも並ぶ —— 5.3 節の対応シナリオがここに現れる。）</div>
+    <div class="step"><span class="st">「No Action」を選択して基本形を作る</span>
+    最初はアクションなしの基本形（No Action）を選択。API アクションは後から追加する（7.4 節）。最初からアクション付きテンプレート（OpenAPI 仕様の指定、認証方式の選択を含む）を選ぶことも可能。</div>
+    <div class="step"><span class="st">保存先とアプリケーション名を入力</span>
+    Default folder を選び、Application Name に <code class="inline">点検ハンドブックエージェント</code>（例）を入力して Enter。新しい VS Code ウィンドウでプロジェクトが開く。</div>
+    <div class="step"><span class="st">Lifecycle ペインで「Provision」を実行</span>
+    ATK サイドバーの <strong>Lifecycle</strong> ペイン → <strong>Provision</strong>。M365 アカウントの認証を経て、アプリパッケージが検証・作成され、テナントに登録（サイドロード）される。<code class="inline">env/.env.dev</code> にアプリ ID などの識別子が書き込まれる。</div>
+    <div class="step"><span class="st">M365 Copilot で動作確認</span>
+    <a href="https://m365.cloud.microsoft/chat" target="_blank" rel="noopener">m365.cloud.microsoft/chat</a> を開き、会話ドロワーからエージェント（例では「My Agent」相当）を選択して質問する。テンプレート初期状態では「Thanks for using Microsoft 365 Agents Toolkit to create your declarative agent!」といった定型応答が返ることを確認する。</div>
+  </div>
+  <div class="callout note"><span class="ttl">ここまでで分かる仕様ポイント</span>
+  <ul style="margin-bottom:0;">
+    <li>コードを 1 行も書かずに「動くエージェント」がテナントに載る —— 宣言型エージェントはホスティング不要で、Provision はパッケージ登録に過ぎない。</li>
+    <li>Copilot Studio との対比では、ステップ 2〜4 が「エージェント作成ウィザード」、ステップ 5 が「公開」に対応する。同じ結果に至る経路が GUI か IDE かの違いである。</li>
+  </ul></div>
+
+  <h3 id="ch7-3"><span class="num">7.3</span>指示文・ナレッジ・会話スターターの実装</h3>
+  <h4>declarativeAgent.json —— エージェントの本体定義</h4>
+  <p>宣言型エージェントの中核マニフェストです。例示（構造の説明用）：</p>
+  <span class="filelabel">appPackage/declarativeAgent.json（例示）</span>
+  <pre>{
+  <span class="k">"$schema"</span>: <span class="s">"https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json"</span>,
+  <span class="k">"version"</span>: <span class="s">"v1.5"</span>,
+  <span class="k">"name"</span>: <span class="s">"点検ハンドブックエージェント"</span>,
+  <span class="k">"description"</span>: <span class="s">"空調設備の点検手順・安全基準の照会と、設備台帳からの機器情報取得を支援します。"</span>,
+  <span class="k">"instructions"</span>: <span class="s">"$[file('instruction.txt')]"</span>,
+  <span class="k">"capabilities"</span>: [
+    {
+      <span class="k">"name"</span>: <span class="s">"OneDriveAndSharePoint"</span>,
+      <span class="k">"items_by_url"</span>: [
+        { <span class="k">"url"</span>: <span class="s">"https://solaris.sharepoint.com/sites/fieldservice/InspectionDocs"</span> }
+      ]
+    },
+    { <span class="k">"name"</span>: <span class="s">"WebSearch"</span> }
+  ],
+  <span class="k">"conversation_starters"</span>: [
+    { <span class="k">"title"</span>: <span class="s">"点検手順"</span>, <span class="k">"text"</span>: <span class="s">"パッケージエアコンの定期点検手順を教えて"</span> },
+    { <span class="k">"title"</span>: <span class="s">"安全基準"</span>, <span class="k">"text"</span>: <span class="s">"高所作業時の安全基準は？"</span> },
+    { <span class="k">"title"</span>: <span class="s">"機器情報"</span>, <span class="k">"text"</span>: <span class="s">"機番 AC-1024 の設置情報を表示して"</span> }
+  ]
+}</pre>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>プロパティ</th><th>仕様解説</th></tr>
+    <tr><td><code class="inline">$schema</code> / <code class="inline">version</code></td><td>宣言型エージェント マニフェストのスキーマ版。版により使える capability が増減するため、新機能を使う際は版上げが必要。</td></tr>
+    <tr><td><code class="inline">name</code> / <code class="inline">description</code></td><td>Copilot のエージェント一覧に表示される名前と説明。</td></tr>
+    <tr><td><code class="inline">instructions</code></td><td>エージェントの行動指針。<code class="inline">$[file('instruction.txt')]</code> のようにファイル参照ができ、長文の指示を別ファイルで管理できる（プロンプトのコードレビューが可能になる —— プロコードの利点）。</td></tr>
+    <tr><td><code class="inline">capabilities</code></td><td>ナレッジと組み込み能力の宣言。代表的なものに <code class="inline">WebSearch</code>（公開 Web 検索）、<code class="inline">OneDriveAndSharePoint</code>（URL 指定でサイト・ライブラリ・ファイルをスコープ）、<code class="inline">GraphConnectors</code>（Copilot コネクタの外部データ）、画像生成・コードインタープリター系の能力がある。利用可能な capability の全量と指定形式はスキーマ版に依存するため公式リファレンスを参照。</td></tr>
+    <tr><td><code class="inline">conversation_starters</code></td><td>エージェント初回表示時に提示される会話の起点例。</td></tr>
+    <tr><td><code class="inline">actions</code></td><td>API プラグイン（アクション）への参照。7.4 節で追加。</td></tr>
+  </table>
+  </div>
+
+  <h4>instruction.txt —— 指示文の設計</h4>
+  <span class="filelabel">appPackage/instruction.txt（例示）</span>
+  <pre>あなたは株式会社ソラリス設備サービスのフィールドエンジニアを支援する
+「点検ハンドブックエージェント」です。
+
+## 役割
+- 空調設備の点検手順、安全基準、作業要領に関する質問に回答します。
+- 機器情報の照会依頼には、設備台帳アクションを使用して最新情報を取得します。
+
+## 回答の原則
+1. 点検手順・安全基準は、必ずナレッジソース（点検ドキュメントライブラリ）の
+   記載に基づいて回答すること。推測で手順を補完しないこと。
+2. ナレッジに記載がない場合は「手順書に記載が見つかりません。技術管理部に
+   確認してください」と案内すること。
+3. 安全に関わる回答には、末尾に必ず出典文書名を明記すること。
+4. 機番（例: AC-1024）が含まれる質問では getEquipment アクションを呼び出すこと。</pre>
+  <div class="callout note"><span class="ttl">仕様ポイント —— 指示文は「システムプロンプト」であり品質の 8 割を決める</span>
+  宣言型エージェントの応答品質は、モデルをいじれない以上、指示文・ナレッジ設計・アクション定義の 3 点で決まります。ATK ではこの指示文が Git 管理・PR レビュー・差分追跡の対象にできるため、「プロンプトの変更管理」を開発プロセスに載せられるのが Copilot Studio（GUI のテキストボックス管理）との実務上の差になります。</div>
+
+  <h4>反映とテスト</h4>
+  <p>ファイルを編集したら再度 <strong>Provision</strong>（登録更新）を実行し、M365 Copilot で「高所作業時の安全基準は？」等を試します。SharePoint のドキュメントを根拠にした応答に、出典（参照ファイル）が付くことを確認します。</p>
+
+  <h3 id="ch7-4"><span class="num">7.4</span>API アクション（OpenAPI プラグイン）の追加</h3>
+  <p>次に、架空の「設備台帳 API」をアクションとして統合します。ATK の宣言型エージェントにおけるアクションは <strong>API プラグイン</strong>として実装され、<strong>OpenAPI 仕様（description が重要）＋プラグインマニフェスト</strong>の組で定義されます。ATK には既存プロジェクトへ「Add Action」する機能があり、OpenAPI 仕様ファイルを指定すると必要なファイル群が生成・配線されます。</p>
+  <h4>OpenAPI 仕様（アクションの契約）</h4>
+  <span class="filelabel">appPackage/apiSpecificationFile/equipment-api.yml（例示・抜粋）</span>
+  <pre><span class="k">openapi</span>: 3.0.3
+<span class="k">info</span>:
+  <span class="k">title</span>: Solaris Equipment Registry API
+  <span class="k">description</span>: 空調設備の台帳情報（設置場所・型式・保守履歴）を提供する社内 API
+  <span class="k">version</span>: 1.0.0
+<span class="k">servers</span>:
+  - <span class="k">url</span>: https://api.solaris-example.co.jp/registry   <span class="cm"># 架空のエンドポイント</span>
+<span class="k">paths</span>:
+  /equipment/{unitNo}:
+    <span class="k">get</span>:
+      <span class="k">operationId</span>: <span class="fn">getEquipment</span>
+      <span class="k">summary</span>: 機番から機器情報を取得する
+      <span class="k">description</span>: >-
+        機番（例 AC-1024）を指定して、機器の型式・設置ビル・設置階・
+        直近の保守実施日を返します。ユーザーが機番を挙げて機器の仕様や
+        設置情報を尋ねたときに使用します。
+      <span class="k">parameters</span>:
+        - <span class="k">name</span>: unitNo
+          <span class="k">in</span>: path
+          <span class="k">required</span>: true
+          <span class="k">schema</span>: { <span class="k">type</span>: string }
+      <span class="k">responses</span>:
+        <span class="s">"200"</span>:
+          <span class="k">description</span>: 機器情報
+          <span class="k">content</span>:
+            application/json:
+              <span class="k">schema</span>:
+                <span class="k">type</span>: object
+                <span class="k">properties</span>:
+                  unitNo:      { <span class="k">type</span>: string }
+                  model:       { <span class="k">type</span>: string }
+                  building:    { <span class="k">type</span>: string }
+                  floor:       { <span class="k">type</span>: string }
+                  lastService: { <span class="k">type</span>: string, <span class="k">format</span>: date }</pre>
+  <div class="callout spec"><span class="ttl">仕様ポイント —— description は「モデルへの取扱説明書」</span>
+  オーケストレーター（M365 Copilot）は、ユーザー発話に対しどのアクションを呼ぶべきかを OpenAPI の <code class="inline">description</code> / <code class="inline">summary</code> を手がかりに判断します。つまり description は人間向けドキュメントではなく<strong>モデル向けのルーティング指示</strong>であり、「いつ使うか」を明記するのが実装上の要点です。この点は Copilot Studio のアクション説明文も同じ原理です。</div>
+  <h4>プラグインマニフェストと declarativeAgent.json への配線</h4>
+  <p>「Add Action」により、プラグインマニフェスト（<code class="inline">ai-plugin.json</code> 系ファイル：関数一覧、各関数の応答テンプレート、認証設定を保持）が生成され、<code class="inline">declarativeAgent.json</code> に <code class="inline">actions</code> 配列として参照が追加されます（例示）：</p>
+  <span class="filelabel">appPackage/declarativeAgent.json への追記（例示）</span>
+  <pre>  <span class="k">"actions"</span>: [
+    {
+      <span class="k">"id"</span>: <span class="s">"equipmentRegistry"</span>,
+      <span class="k">"file"</span>: <span class="s">"ai-plugin.json"</span>
+    }
+  ]</pre>
+  <h4>認証方式</h4>
+  <p>API プラグインの認証は、匿名（None）、API キー、OAuth 2.0（Entra ID を含む）系がサポートされ、プロジェクト作成時または Add Action 時に選択します。キー・シークレットは ATK が扱う開発者ポータル側の資格情報登録の仕組みを通じて管理され、マニフェストに平文で置かない構成が取られます。認証方式ごとの詳細設定は公式リファレンスの確認が必要です（第12章）。</p>
+
+  <h3 id="ch7-5"><span class="num">7.5</span>Adaptive Card による応答整形</h3>
+  <p>アクションの応答（JSON）をテキストで羅列する代わりに、<strong>Adaptive Card</strong> で構造化表示できます。カードのテンプレートはプラグインマニフェスト内の関数定義（応答テンプレート）として持たせます。ATK は「利用可能なツール中で最も高度な Adaptive Card オーサリング体験」を持つと公式比較に明記されており、Copilot Studio の「スキーマ 1.6 以前」といった制約に対して優位です。</p>
+  <span class="filelabel">Adaptive Card テンプレート（例示）</span>
+  <pre>{
+  <span class="k">"type"</span>: <span class="s">"AdaptiveCard"</span>,
+  <span class="k">"$schema"</span>: <span class="s">"http://adaptivecards.io/schemas/adaptive-card.json"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.5"</span>,
+  <span class="k">"body"</span>: [
+    { <span class="k">"type"</span>: <span class="s">"TextBlock"</span>, <span class="k">"size"</span>: <span class="s">"Medium"</span>, <span class="k">"weight"</span>: <span class="s">"Bolder"</span>,
+      <span class="k">"text"</span>: <span class="s">"機器情報: ${unitNo}"</span> },
+    { <span class="k">"type"</span>: <span class="s">"FactSet"</span>, <span class="k">"facts"</span>: [
+        { <span class="k">"title"</span>: <span class="s">"型式"</span>,        <span class="k">"value"</span>: <span class="s">"${model}"</span> },
+        { <span class="k">"title"</span>: <span class="s">"設置ビル"</span>,     <span class="k">"value"</span>: <span class="s">"${building}"</span> },
+        { <span class="k">"title"</span>: <span class="s">"設置階"</span>,       <span class="k">"value"</span>: <span class="s">"${floor}"</span> },
+        { <span class="k">"title"</span>: <span class="s">"直近保守日"</span>,   <span class="k">"value"</span>: <span class="s">"${lastService}"</span> }
+      ] }
+  ]
+}</pre>
+  <p><code class="inline">${...}</code> は API 応答の JSON プロパティを束縛するテンプレート構文です。編集後に Provision（登録更新）し、M365 Copilot で「機番 AC-1024 の設置情報を表示して」と質問すると、オーケストレーターが <code class="inline">getEquipment</code> を選択・実行し、応答がカードで描画される —— これが宣言型エージェント＋API プラグインの完成形です。</p>
+
+  <div class="callout note"><span class="ttl">第7章のまとめ —— ATK 宣言型開発の性格</span>
+  <ul style="margin-bottom:0;">
+    <li>すべての成果物がテキストファイル（JSON / YAML / TXT）であり、<strong>Git・PR・CI/CD という通常のソフトウェア開発プロセス</strong>に載る。</li>
+    <li>GUI はなく、公式も「マニフェストの手動 JSON 編集が必要」を Cons に挙げる。スキーマ理解が前提の学習コストがある。</li>
+    <li>Power Platform コネクタは使えないが、OpenAPI さえ書けば<strong>任意の API</strong> を統合でき、応答整形も最も高度に制御できる。</li>
+    <li>新機能は ATK に最初に来ることが多い（公式明記の「Fast feature adoption」）。</li>
+  </ul></div>
+</section>
+<!-- ============================================================ 第8章 -->
+<section class="chapter" id="ch8">
+  <h2>第8章 ATK でカスタムエンジンエージェントを作る（架空例）<span class="chip">ハンズオン</span></h2>
+  <p class="h2sub">架空の「フィールド報告アシスタント」を題材に、Agents SDK によるカスタムエンジンエージェントの構築手順と、SDK の中核概念（Activity・ターン・状態・ストリーミング）を解説します。</p>
+
+  <h3 id="ch8-1"><span class="num">8.1</span>シナリオとアーキテクチャ</h3>
+  <p><strong>フィールド報告アシスタント</strong>（ソラリス設備サービス〔架空〕）の要件：</p>
+  <ul>
+    <li>エンジニアが対話しながら作業報告書の下書きを生成する。「報告書の書式・語彙・確認フロー」を厳密に制御したい（＝独自オーケストレーションが必要）。</li>
+    <li>Teams（社内）と、将来的には協力会社向け Web ポータル（社外）でも同じエージェントを使いたい（＝マルチチャネルが必要）。</li>
+    <li>使用モデルは Azure 上の任意のモデルを選定・変更したい（＝モデル選択の自由が必要）。</li>
+  </ul>
+  <p>「独自オーケストレーション」「マルチチャネル」「モデル選択」の 3 点はいずれも宣言型エージェントでは満たせず、公式の整理でカスタムエンジンエージェント＋Agents SDK が推奨される条件に合致します。</p>
+  <div class="diagram">
+    <div style="text-align:center;font-weight:700;margin-bottom:10px;">構成図（カスタムエンジンエージェント）</div>
+    <div class="flowbox">
+      <div class="fnode gray">M365 Copilot / Teams</div>
+      <div class="fnode gray">Web ポータル</div>
+      <div class="fnode gray">（将来）メール・SMS 等</div>
+    </div>
+    <div style="text-align:center;" class="farrow">▼ チャネル接続（Azure Bot Service 経由の抽象化）▼</div>
+    <div class="flowbox">
+      <div class="fnode">Agents SDK ホストアプリ<br><span style="font-weight:400;font-size:11px;">Azure App Service 等でホスティング／Activity 正規化・ルーティング・状態管理</span></div>
+    </div>
+    <div style="text-align:center;" class="farrow">▼ 開発者が自由に選ぶ層 ▼</div>
+    <div class="flowbox">
+      <div class="fnode gray">オーケストレーター<br><span style="font-weight:400;font-size:11px;">Semantic Kernel / LangChain / 自作</span></div>
+      <div class="fnode gray">AI モデル<br><span style="font-weight:400;font-size:11px;">Azure AI Foundry / OpenAI / 任意</span></div>
+      <div class="fnode gray">業務システム<br><span style="font-weight:400;font-size:11px;">報告書 DB・基幹 API</span></div>
+    </div>
+  </div>
+
+  <h3 id="ch8-2"><span class="num">8.2</span>作成手順と Agents SDK コードの読み方</h3>
+  <div class="steps">
+    <div class="step"><span class="st">ATK で「Custom Engine Agent」系テンプレートからプロジェクトを作成</span>
+    「Create a New Agent/App」でカスタムエンジンエージェント系のテンプレートを選択し、言語（本例では TypeScript）とモデル接続先（Azure OpenAI / OpenAI 等）を選ぶ。モデルのエンドポイント・キー等は <code class="inline">env/</code> 配下の環境ファイルやユーザーシークレットとして構成される。テンプレートの種類・選択肢はバージョンで変わるため実物の表示を正とする。</div>
+    <div class="step"><span class="st">生成されたコードで「ハンドラー」を確認する</span>
+    プロジェクトには、Activity を受けて応答を返す最小のエージェント実装が含まれる。開発者の仕事は「関心のある Activity 種別のハンドラーを書くこと」であり、認証・形式変換・チャネル接続は SDK が処理する（5.4 節の動作原理）。</div>
+    <div class="step"><span class="st">業務ロジックとモデル呼び出しを実装する</span>
+    報告書生成のシステムプロンプト、書式検証、業務 API 呼び出しをハンドラー内に実装する。オーケストレーションが複雑になる場合は Semantic Kernel / LangChain を組み込む。</div>
+    <div class="step"><span class="st">Playground でローカルテスト → 実チャネルでデバッグ</span>
+    まず Agents Playground（テナント・登録・トンネル不要）で反復し、次に ATK のデバッグ構成（F5）で Teams / M365 Copilot 実機にサイドロードして確認する。</div>
+    <div class="step"><span class="st">Provision / Deploy で Azure へ展開</span>
+    Lifecycle ペインから Provision（Azure リソース＋Bot 登録の作成）→ Deploy（コードの配置）。<code class="inline">m365agents.yml</code> に定義された手順が実行される。</div>
+  </div>
+
+  <h4>コードの読み方（概念コード）</h4>
+  <p>以下は SDK の概念（Activity ハンドラー・状態・ストリーミング）を示す<strong>概念コード</strong>です。実際のパッケージ名・クラス名・メソッド名はテンプレート生成物と公式リファレンスを正としてください。</p>
+  <span class="filelabel">src/agent.ts（概念コード —— 実 API 名はテンプレートを正とする）</span>
+  <pre><span class="cm">// Agents SDK のホスティングライブラリからエージェントアプリと状態ストレージを取得</span>
+<span class="k">import</span> { AgentApplication, MemoryStorage } <span class="k">from</span> <span class="s">"（SDK のホスティングパッケージ）"</span>;
+
+<span class="cm">// 状態ストレージを与えてエージェントを構成（本番は永続ストレージを使用）</span>
+<span class="k">const</span> app = <span class="k">new</span> <span class="fn">AgentApplication</span>({ storage: <span class="k">new</span> <span class="fn">MemoryStorage</span>() });
+
+<span class="cm">// message Activity のハンドラー：ユーザー発話 1 件 = 1 ターン</span>
+app.<span class="fn">onActivity</span>(<span class="s">"message"</span>, <span class="k">async</span> (context, state) => {
+  <span class="k">const</span> userText = context.activity.text;
+
+  <span class="cm">// ① 会話状態の読み書き（ターン横断で SDK が追跡）</span>
+  <span class="k">const</span> draft = state.conversation.reportDraft ?? <span class="fn">newDraft</span>();
+
+  <span class="cm">// ② 応答生成は開発者側の自由（任意のモデル/オーケストレーターを呼ぶ）</span>
+  <span class="k">const</span> reply = <span class="k">await</span> <span class="fn">generateReportSection</span>(userText, draft); <span class="cm">// 例: Azure OpenAI 呼び出し</span>
+
+  <span class="cm">// ③ ストリーミング応答：1 ターン 1 ストリームで開始し、</span>
+  <span class="cm">//    添付は同一ストリーム内で setAttachments()、最後に必ず endStream()</span>
+  <span class="cm">//    （endStream() 後の追加送信は順序不整合の原因になるため禁止）</span>
+  <span class="k">await</span> context.streamingResponse.<span class="fn">queueTextChunk</span>(reply.text);
+  <span class="k">if</span> (reply.card) context.streamingResponse.<span class="fn">setAttachments</span>([reply.card]);
+  <span class="k">await</span> context.streamingResponse.<span class="fn">endStream</span>();
+
+  state.conversation.reportDraft = reply.updatedDraft;  <span class="cm">// 状態を保存</span>
+});</pre>
+  <div class="callout spec"><span class="ttl">ストリーミングとメッセージ順序の公式ルール（カスタムエンジンエージェント固有仕様）</span>
+  Teams / M365 Copilot はサーバータイムスタンプ・Activity ID・ストリーミング更新と非ストリーミング Activity の関係に基づいてメッセージを描画するため、混在させると表示順が乱れることがあります。公式が定める順序維持ルール：
+  <ul style="margin-bottom:0;">
+    <li>1 ユーザーターンにつきストリーミングシーケンスは 1 つ。<code class="inline">StreamingResponse</code> を 1 個作成し、追加メッセージ送信前に <code class="inline">endStream()</code> で確定する。</li>
+    <li>メディア添付は別 Activity で送らず、同一ストリーム内の <code class="inline">setAttachments()</code> で添付する。</li>
+    <li>前のストリームが確定する前に新しいストリームを開始しない。</li>
+    <li>送信メッセージを直列化する（複数スレッドからの並行送信を避け、更新を必ず await する）。</li>
+    <li><code class="inline">endStream()</code> 後にストリーミング更新を送らない。フォローアップは <code class="inline">replyToId</code> で同一スレッドに紐付ける。</li>
+  </ul></div>
+
+  <h3 id="ch8-3"><span class="num">8.3</span>Playground でのテストと Azure への展開</h3>
+  <ul>
+    <li><strong>ローカル反復</strong>：Playground は Teams の見た目・挙動をシミュレートし、モックデータとカスタムアクティビティトリガーで複雑シナリオ（メンバー追加イベント等）も検証できる。</li>
+    <li><strong>実機デバッグ</strong>：ATK のデバッグ起動でテナントにサイドロードし、Teams / M365 Copilot 上で確認。M365 Copilot チャネルでの動作にはアプリマニフェスト 1.21 以降が必要。</li>
+    <li><strong>本番展開</strong>：Provision で Azure リソース（ホスティング＋Bot 登録）を作成し、Deploy でコードを配置。チャネル追加（Web・メール・SMS 等）は Bot のチャネル構成で拡張する。</li>
+    <li><strong>コンプライアンス</strong>：Copilot Chat / Teams でのプロンプト・応答は M365 製品条件に基づき保存され、Purview / コンテンツ検索で管理可能（2.2 節）。</li>
+  </ul>
+  <div class="callout note"><span class="ttl">第8章のまとめ —— カスタムエンジン開発の性格</span>
+  宣言型（第7章）が「構成ファイルを書いて登録するだけ」だったのに対し、カスタムエンジンは<strong>通常の Web アプリケーション開発</strong>そのものです。モデル・オーケストレーション・状態管理・ホスティング・運用監視のすべてが開発者の責任範囲になる代わりに、応答生成の全過程とチャネル展開を完全に制御できます。同じ「カスタムエンジンエージェント」を Copilot Studio で作る場合はこの責任範囲を SaaS が肩代わりし、その分の自由度を手放す —— という対称構造です。</div>
+</section>
+
+<!-- ============================================================ 第9章 -->
+<section class="chapter" id="ch9">
+  <h2>第9章 徹底比較表（項目別）</h2>
+  <p class="h2sub">公式ドキュメントの比較記述を項目別に再構成した総括表です。</p>
+
+  <h3><span class="num">9.1</span>基本属性の比較</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:180px;">項目</th><th class="cs-th">Copilot Studio</th><th class="atk-th">M365 Agents Toolkit</th></tr>
+    <tr><td><strong>開発アプローチ</strong></td><td>ローコード（ドラッグ&amp;ドロップ GUI）</td><td>プロコード（IDE / CLI、マニフェスト直接編集）</td></tr>
+    <tr><td><strong>提供形態</strong></td><td>ブラウザー完結の SaaS（Power Platform）</td><td>VS Code 拡張／Visual Studio ワークロード／CLI</td></tr>
+    <tr><td><strong>想定ユーザー</strong></td><td>情報労働者・業務ユーザー・市民開発者、Power Platform 習熟者</td><td>プロ開発者（コーディング環境・ソース管理・API 直接統合の完全制御を求める層）</td></tr>
+    <tr><td><strong>作れるエージェント類型</strong></td><td>宣言型＋カスタムエンジン（フルマネージド）</td><td>宣言型＋カスタムエンジン（Agents SDK / Teams SDK）＋Teams アプリ＋Office アドイン</td></tr>
+    <tr><td><strong>必要スキル</strong></td><td>GUI 操作＋業務知識（コード不要）。ただし本格運用には Power Platform ガバナンス知識が必要</td><td>JSON/YAML・OpenAPI・Git、カスタムエンジンでは C#／TS/JS（Node 18+）／Python 3.9-3.11 いずれかの開発スキル</td></tr>
+    <tr><td><strong>前提環境</strong></td><td>M365 サブスクリプション＋Copilot Studio ライセンス（単体サブスクリプションまたは一部 M365 プラン付属の Copilot Studio for Teams）</td><td>M365 サブスクリプション（サイドローディング有効）＋IDE。Azure サブスクリプションは任意（カスタムエンジン時に必要）</td></tr>
+    <tr><td><strong>Government テナント</strong></td><td>（本書では未確認 —— 第12章）</td><td>ATK 経由のエージェント公開は非サポート（公式明記）</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">9.2</span>機能・技術面の比較</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:180px;">項目</th><th class="cs-th">Copilot Studio</th><th class="atk-th">M365 Agents Toolkit</th></tr>
+    <tr><td><strong>API 統合</strong></td><td>数百種のプリビルト Power Platform コネクタで即時統合（最大の強み）。コネクタ外はカスタムコネクタ作成</td><td>Power Platform コネクタ非対応（公式明記の Cons）。代わりに OpenAPI 仕様／カスタム REST API で<strong>任意の API</strong> を統合可能</td></tr>
+    <tr><td><strong>AI モデル</strong></td><td>プラットフォーム管理（差替不可）</td><td>宣言型：Copilot のモデル（同じく差替不可）。カスタムエンジン：<strong>任意のモデル</strong>（基盤・ファインチューニング済・業界特化）</td></tr>
+    <tr><td><strong>オーケストレーター</strong></td><td>Copilot Studio 内蔵（生成オーケストレーション＋トピック）</td><td>宣言型：Copilot 側。カスタムエンジン：<strong>持込自由</strong>（Semantic Kernel、LangChain 等）</td></tr>
+    <tr><td><strong>Adaptive Card</strong></td><td>スキーマ 1.6 以前をサポート。高度なオーサリングは ATK の方が容易（公式明記）</td><td>最も高度なオーサリング体験（公式明記）。カスタム UI レンダリングを細かく制御可能</td></tr>
+    <tr><td><strong>M365 データへのアクセス</strong></td><td>M365・Copilot コネクタコンテンツへの<strong>ネイティブアクセス</strong></td><td>Microsoft Graph API 経由でアクセス、Retrieval API で M365 データにグラウンディング可能</td></tr>
+    <tr><td><strong>会話フローの厳密統制</strong></td><td>トピック機構で定型フローを GUI 構成可能</td><td>宣言型では相当機構なし。カスタムエンジンでコードにより完全制御</td></tr>
+    <tr><td><strong>テスト</strong></td><td>組み込みテストエージェント（リアルタイム）</td><td>Agents Playground（テナント・登録・トンネル不要のローカルサンドボックス）＋実機サイドロード</td></tr>
+    <tr><td><strong>ALM / ソース管理</strong></td><td>Power Platform パイプライン、ネイティブ Git 統合、Copilot ALM Starter。ただし ATK 比で統合度は低い（公式明記）</td><td>ソース管理・PR・CI/CD（GitHub / Azure DevOps アクション）をフルサポート。ファイルベースで差分管理可能</td></tr>
+    <tr><td><strong>新機能の到達速度</strong></td><td>遅れて展開されることがある（公式明記）</td><td>新機能が最初に来ることが多い（公式明記の「Fast feature adoption」）</td></tr>
+    <tr><td><strong>実験のしやすさ</strong></td><td>本番エージェントの複製・環境分離はソリューション運用に依存</td><td>フォーク・分岐で本番に影響なく実験可能（公式明記）</td></tr>
+    <tr><td><strong>資産の再利用</strong></td><td>Power Platform ソリューションとして管理・移送</td><td>ATK 製エージェントはローコードツール（Copilot Studio 等）で再利用不可（公式明記の Cons）</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">9.3</span>公開・チャネル・スコープの比較</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th style="width:180px;">項目</th><th class="cs-th">Copilot Studio</th><th class="atk-th">M365 ATK（Agents SDK 利用時）</th></tr>
+    <tr><td><strong>チャネル</strong></td><td>M365 Copilot、Teams、パートナーアプリ、モバイルアプリ、カスタム Web サイト、メッセージングプラットフォーム</td><td>M365 Copilot、Teams、Web、メール、SMS ほか 10 以上のチャネル。宣言型は M365 Copilot（Word・PowerPoint 内 Copilot 含む）・SharePoint</td></tr>
+    <tr><td><strong>公開スコープ</strong></td><td>自組織のみ（ストア公開不可）</td><td>自組織＋<strong>Microsoft ストア（ISV 配布）</strong>＋個人利用</td></tr>
+    <tr><td><strong>生産性の型</strong></td><td>個人生産性（Individual）中心</td><td>Agents SDK / Teams SDK はグループ（協働）シナリオに対応。特に Teams SDK はチャネル・会議での多人数協働に既定対応</td></tr>
+  </table>
+  </div>
+</section>
+<!-- ============================================================ 第10章 -->
+<section class="chapter" id="ch10">
+  <h2>第10章 使い分けの考え方・シナリオ別整理</h2>
+  <p class="h2sub">公式ドキュメントの推奨整理と公式シナリオ例に基づく、選定の考え方です。</p>
+
+  <h3><span class="num">10.1</span>公式の判断基準（4 つの考慮点）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>考慮点</th><th>公式の整理</th></tr>
+    <tr><td><strong>公開スコープ</strong></td><td>Microsoft コマーシャルストアに公開できるのは Teams SDK / Agents SDK / Foundry 製のみ（ATK で公開作業）。ISV・ストア配布があるなら ATK 一択。</td></tr>
+    <tr><td><strong>グループ生産性</strong></td><td>Teams のチャネル・会議での多人数協働シナリオは Teams SDK（ATK）が既定対応。Foundry 製も Teams で使えるが多人数対応には追加セットアップが要る場合あり。</td></tr>
+    <tr><td><strong>カスタマイズ要件</strong></td><td>AI モデルやオーケストレーションの完全制御が必要なら、Agents SDK または Foundry（＝プロコード・ATK 経由）。</td></tr>
+    <tr><td><strong>ナレッジアクセス</strong></td><td>M365・Copilot コネクタのコンテンツをネイティブに使いたいなら Copilot Studio が簡便。プロコードでも Graph API / Retrieval API で同データにアクセス可能だが実装が必要。</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">10.2</span>公式シナリオ例（推奨ツール付き）</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>シナリオ（公式例）</th><th>推奨</th><th>理由</th></tr>
+    <tr><td><strong>法律事務所の判例分析</strong> —— カスタム訓練済み LLM で判例分析、外部法令 DB と統合、自社の案件管理システムでも M365 Copilot でも使いたい</td><td>Foundry（＋ATK 統合）</td><td>カスタム AI ロジック・オーケストレーションを維持したまま M365 に露出できるため。</td></tr>
+    <tr><td><strong>病院の手術計画</strong> —— 医師・看護師・事務が協働、患者情報・スケジューリングシステムと統合、予定調整・リマインド</td><td>Teams SDK（ATK）</td><td>多人数協働環境で動作するため。ビルトインの Action Planner オーケストレーターで外部システムと接続。</td></tr>
+    <tr><td><strong>従業員オンボーディング支援</strong> —— HR FAQ 応答、書類記入ガイド、社内リソース案内。標準的なプロセスと M365 内の既存文書が中心</td><td>Copilot Studio</td><td>迅速なローコード開発・展開が可能で、ビルトインの M365 ナレッジとコネクタを使え、カスタムモデルもマルチチャネルも不要なため。</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">10.3</span>判断フロー（本書による公式基準の再構成）</h3>
+  <div class="diagram">
+    <div class="flowbox"><div class="fnode gray" style="min-width:340px;">Q1. 独自の AI モデル／独自オーケストレーション／M365 外チャネル（Web・メール・SMS）／ストア配布 のいずれかが必要か？</div></div>
+    <div class="flowbox">
+      <div style="text-align:center;"><span class="farrow">YES →</span> <span class="tag atk">ATK</span>（カスタムエンジン：Agents SDK。協働型なら Teams SDK、Foundry 資産があれば Foundry 統合）</div>
+    </div>
+    <div class="flowbox"><div class="fnode gray" style="min-width:340px;">Q2.（宣言型で足りる場合）ソース管理・CI/CD・任意 API の直接統合・高度な Adaptive Card・先行機能が必要か？</div></div>
+    <div class="flowbox">
+      <div style="text-align:center;"><span class="farrow">YES →</span> <span class="tag atk">ATK</span>（宣言型） ／ <span class="farrow">NO →</span> <span class="tag cs">Copilot Studio</span>（Power Platform コネクタ・トピック統制・ネイティブ M365 ナレッジ・組み込みガバナンスを活用）</div>
+    </div>
+    <div class="flowbox"><div class="fnode gray" style="min-width:340px;">Q3. 開発体制は？ —— プロ開発者が不在／少数なら Copilot Studio（または Agent Builder）から始める選択肢が現実的。両ツールの併用（部門は CS、基幹統合は ATK）も一般的な構図。</div></div>
+  </div>
+  <div class="callout note"><span class="ttl">併用時の注意</span>
+  ATK 製エージェントは Copilot Studio で再利用できない（逆も同様に想定されていない）ため、「まず CS で作って後から ATK に移す」段階移行は<strong>作り直し</strong>になります。将来プロコード要件（マルチチャネル・独自モデル・ストア配布）が見えている案件は、最初から ATK 側で始めるかどうかをこの制約込みで判断する必要があります。</div>
+</section>
+
+<!-- ============================================================ 第11章 -->
+<section class="chapter" id="ch11">
+  <h2>第11章 ライセンス・コストの考え方</h2>
+  <p class="h2sub">公式ドキュメントで確認できた範囲の整理です。金額・詳細条件は本書では検証していないため記載しません（必要な場合は公式の料金・ライセンスドキュメントの確認が必要です）。</p>
+
+  <h3><span class="num">11.1</span>作成側（開発ツール）のライセンス</h3>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th></th><th class="cs-th">Copilot Studio</th><th class="atk-th">M365 ATK</th></tr>
+    <tr><td><strong>ツール自体</strong></td><td><strong>Copilot Studio ライセンスが必要</strong>（単体サブスクリプション、または一部 M365 サブスクリプションに含まれる Copilot Studio for Microsoft Teams プラン）。</td><td>ツール（VS Code 拡張・VS ワークロード・CLI）は<strong>無料で入手可能</strong>。M365 サブスクリプション（サイドローディング有効）が前提。Azure サブスクリプションは任意（カスタムエンジンのホスティング時に必要）。</td></tr>
+    <tr><td><strong>実行コスト</strong></td><td>メッセージ／クレジット課金体系（Copilot Studio の従量・パック制）。詳細は公式ライセンスドキュメント参照。</td><td>宣言型：Copilot 基盤側の消費（下記 11.2）。カスタムエンジン：<strong>ホスティング費＋モデル利用料（Azure OpenAI 等）を開発者側が負担</strong>。</td></tr>
+  </table>
+  </div>
+
+  <h3><span class="num">11.2</span>利用側（エージェントを使う人）のライセンス</h3>
+  <p>宣言型エージェントの利用者要件は作成ツールに依存せず共通で、公式の整理は次の 2 系統です。</p>
+  <ul>
+    <li><strong>Microsoft 365 Copilot ライセンス保有ユーザー</strong> —— フル機能で利用可能。</li>
+    <li><strong>Copilot ライセンスのない M365 サブスクリプションユーザー</strong> —— 機能制限付きで利用可能（または従量課金＝メータリングを有効化して提供）。</li>
+  </ul>
+  <p>コスト検討の観点として公式は「ライセンス」「消費（consumption）」「ホスティング」の 3 区分を挙げています（Cost considerations for Copilot extensibility）。</p>
+  <div class="callout note"><span class="ttl">ソラリス社（架空例）の場合</span>
+  架空シナリオでは M365 Copilot を全ユーザー割当済みのため、宣言型エージェント（第7章）は追加の利用者ライセンスなしで全社利用できる構図です。一方カスタムエンジン（第8章）は、利用者ライセンスと別に Azure のホスティング・モデル呼び出しコストが発生し続けます。</div>
+</section>
+
+<!-- ============================================================ 第12章 -->
+<section class="chapter" id="ch12">
+  <h2>第12章 本書で確認できていない事項（未確認事項の明示）</h2>
+  <p class="h2sub">本書は Microsoft Learn の公開ドキュメント（2026年1月〜7月更新版）を主な根拠として構成しましたが、以下は執筆時点で一次情報を確認できておらず、記載を断定していません。</p>
+  <div class="callout unverified"><span class="ttl">未確認事項一覧</span>
+  <ol style="margin-bottom:0;">
+    <li><strong>宣言型エージェント マニフェストの最新スキーマ版数</strong> —— 本書の例示は v1.5 系で記述したが、より新しい版（および版ごとの capability 追加差分）が存在する可能性が高い。実装時は公式のマニフェストリファレンスで最新版を確認のこと。</li>
+    <li><strong>ATK CLI の正確なパッケージ名・コマンド体系</strong> —— CLI の存在と役割（ターミナル・CI/CD 向け）は公式に明記されているが、導入コマンドの現行表記は未確認。</li>
+    <li><strong>Agents SDK の正確なパッケージ名・クラス／メソッド名</strong> —— 第8章のコードは概念コードであり、実 API 名はテンプレート生成物を正とする（本文にも明記済み）。</li>
+    <li><strong>Copilot Studio の現行料金体系の詳細</strong>（メッセージ/クレジットの単価・パック構成・M365 Copilot ライセンスとの包含関係の最新状態） —— 本書では検証していない。</li>
+    <li><strong>Copilot Studio の Government テナント対応状況</strong> —— ATK 側の非サポートは公式明記を確認したが、Copilot Studio 側は未確認。</li>
+    <li><strong>TypeSpec for Copilot の詳細仕様・生成物の範囲</strong> —— ATK が統合をうたうことは確認したが、詳細は未検証。</li>
+    <li><strong>API プラグイン認証方式ごとの詳細設定手順</strong>（API キーの登録先、OAuth/Entra SSO の構成手順の現行 UI） —— 方式の存在のみ確認。</li>
+    <li><strong>MCP（Model Context Protocol）関連の対応状況の全容</strong> —— 検索結果に「MCP Apps による宣言型エージェントの対話 UI」等の言及を確認したが、一次情報の詳細検証は行っていない。両ツールとも MCP 対応は活発に更新されている領域であり、最新ドキュメントの確認が必要。</li>
+    <li><strong>Agents Playground の対応範囲の細部</strong>（宣言型エージェントのテストにどこまで使えるか等） —— 公式概要の記載範囲でのみ記述。</li>
+  </ol></div>
+</section>
+
+<!-- ============================================================ 第13章 -->
+<section class="chapter" id="ch13">
+  <h2>第13章 参考リンク（公式ドキュメント）</h2>
+  <p class="h2sub">本書の根拠とした主要ページ。すべて新しいタブで開きます。</p>
+  <div class="tbl-wrap">
+  <table>
+    <tr><th>分類</th><th>ドキュメント</th></tr>
+    <tr><td rowspan="4"><strong>全体像・比較</strong></td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank" rel="noopener">Agents for Microsoft 365 Copilot（エージェント全体像）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-tool-comparison" target="_blank" rel="noopener">Choose the Right Tool to Build a Declarative Agent（宣言型エージェントのツール比較 —— 本書第9章の主要根拠）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent" target="_blank" rel="noopener">Declarative Agents for Microsoft 365 Copilot（宣言型エージェント概要）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent" target="_blank" rel="noopener">Custom Engine Agents for Microsoft 365（カスタムエンジンエージェント概要 —— 開発手法比較表・シナリオ例を含む）</a></td></tr>
+    <tr><td rowspan="4"><strong>M365 ATK</strong></td><td><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/overview-agents-toolkit" target="_blank" rel="noopener">Microsoft 365 Agents Toolkit 概要（提供形態・Playground・Agents SDK 統合）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/build-declarative-agents" target="_blank" rel="noopener">Create declarative agents using Microsoft 365 Agents Toolkit（本書第7章の手順根拠）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/install-teams-toolkit" target="_blank" rel="noopener">Agents Toolkit for VS Code のインストール</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/teams-toolkit-cli" target="_blank" rel="noopener">Agents Toolkit CLI</a></td></tr>
+    <tr><td rowspan="2"><strong>Agents SDK</strong></td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview" target="_blank" rel="noopener">What is the Microsoft 365 Agents SDK（本書 5.4 節の根拠）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/create-deploy-agents-sdk" target="_blank" rel="noopener">Create and deploy with Agents SDK</a></td></tr>
+    <tr><td rowspan="2"><strong>Copilot Studio</strong></td><td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio" target="_blank" rel="noopener">What is Copilot Studio（製品概要）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions" target="_blank" rel="noopener">Copilot Studio のライセンス・サブスクリプション要件</a></td></tr>
+    <tr><td rowspan="3"><strong>周辺</strong></td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites" target="_blank" rel="noopener">開発の前提条件（ライセンスモデル・エージェント機能の対応関係）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/cost-considerations" target="_blank" rel="noopener">Cost considerations for Copilot extensibility（コスト考慮）</a></td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/teams-ai-library" target="_blank" rel="noopener">Teams SDK（Teams AI Library）</a></td></tr>
+  </table>
+  </div>
+</section>
+
+</main>
+<footer>
+  Copilot Studio × Microsoft 365 Agents Toolkit 徹底比較・解説 ／ 2026-07-26 作成 ／ 本書の記載は執筆時点の Microsoft Learn 公開情報の整理であり、製品仕様・ライセンス条件は変更されます。実装・契約判断の前に必ず公式ドキュメントの最新版を確認してください。登場する「株式会社ソラリス設備サービス」および設備台帳 API・URL 等はすべて架空の例示です。
+</footer>
+</body>
+</html>
